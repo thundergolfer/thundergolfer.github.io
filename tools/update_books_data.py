@@ -1,15 +1,13 @@
-"""
-The purpose of this script is to update the /_data/books.yaml file that is used to build
-the /library page of the website.
-"""
+"""Generate the library and anti-library from a Goodreads CSV export."""
 
 import csv
 import json
-import pathlib
 import re
-import subprocess
+from pathlib import Path
 
-from typing import Optional
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "_data"
+REVIEWS = ROOT / "collections" / "_reviews"
 
 #  I'll leave out children's authors, young-adult fiction, and bland fiction from what shows up on my website
 IGNORED_AUTHORS = {
@@ -40,13 +38,9 @@ TITLE_TO_ISBN = {
     "Public Citizens: The Attack on Big Government and the Remaking of American Liberalism": "",
     "Losing the Signal: The Untold Story Behind the Extraordinary Rise and Spectacular Fall of BlackBerry": "9781443436182",
     "A Cyborg Manifesto: Science, Technology, and Socialist-Feminism in the Late Twentieth Century": "9788807460012",
-    "For Whom the Bell Tolls": "1439571481",
     "A Moveable Feast": "0684833638",
     "The New Jim Crow: Mass Incarceration in the Age of Colorblindness": "1620975459",
-    "Snow Crash": "8496208621",
     "Ishmael": "0553375407",
-    "Power Without Glory": "9780207147241",
-    "The Federalist Papers": "9780143121978",
     "The Autobiography of Malcolm X": "9780345350688",
     "My Brilliant Friend": "9781609450786",
     "The Left Hand of Darkness (Hainish Cycle, #4)": "9780441478125",
@@ -66,19 +60,11 @@ TITLE_TO_ISBN = {
     "The Hitchhiker's Guide to the Galaxy (Hitchhiker's Guide to the Galaxy, #1)": "9780434023394",
     # NOTE: The ISBN is actually for 'Orwell's England'. 'Road to Wigan Pier' does have a cover in Open Cover
     "The Road to Wigan Pier": "0141185171",
-    # Analogie is missing its ISBN.
     "When Breath Becomes Air": "9780812988406",
-    "The Defining Decade: Why Your Twenties Matter—And How to Make the Most of Them Now": "",
-    #     Digital Fortress is missing its ISBN.
-    #     The Da Vinci Code (Robert Langdon, #2) is missing its ISBN.
-    #                               The Elements of Style is missing its ISBN.
     "1984": "9780141036144",
     "To Kill a Mockingbird": "9781784752637",
     "The Great Gatsby": "9781839407598",
     "The Return of the King (The Lord of the Rings, #3)": "9782266120975",
-    # Harry Potter and the Goblet of Fire (Harry Potter, #4) is missing its ISBN.
-    # Harry Potter and the Deathly Hallows (Harry Potter, #7) is missing its ISBN.
-    # Harry Potter and the Sorcerer's Stone (Harry Potter, #1) is missing its ISBN.
     "Walden": "9781722500030",
     "How to Win Friends and Influence People": "0671355007",
     "Treasure Islands: Uncovering the Damage of Offshore Banking and Tax Havens": "9781847921109",
@@ -225,79 +211,39 @@ def fmt_rating(rating: str):
     return "★" * int(rating)
 
 
-def get_book_review_path(book_reviews_directory: pathlib.Path, title: str, author: str) -> Optional[str]:
-    cleaned_title = "-".join(re.sub("[!'.:]", "", title).split()).lower()
-    cleaned_author = "-".join(re.sub("[!'.:]", "", author).split()).lower()
-    expected_review_filename = f"{cleaned_title}-{cleaned_author}.md"
-    expected_review_path = book_reviews_directory / expected_review_filename
-    print(expected_review_path)
-    if expected_review_path.exists():
-        return f"{cleaned_title}-{cleaned_author}/"
+def get_book_review_path(title: str, author: str):
+    slug = "-".join(re.sub("[!'.:]", "", f"{title} {author}").split()).lower()
+    if (REVIEWS / f"{slug}.md").exists():
+        return f"{slug}/"
     return None
 
 
+def main():
+    shelves = {"library": [], "antilibrary": []}
+    with (DATA / "goodreads_library_export.csv").open(newline="", encoding="utf-8") as csvfile:
+        for row in csv.DictReader(csvfile):
+            title, author = row["Title"], row["Author"]
+            if author in IGNORED_AUTHORS:
+                continue
+
+            # Some Goodreads ISBNs have no cover, so prefer our overrides.
+            isbn = TITLE_TO_ISBN.get(title) or row["ISBN"][2:-1] or row["ISBN13"][2:-1]
+            if not isbn:
+                print(f"{title} is missing its ISBN.")
+
+            read = int(row["Read Count"]) > 0 and row["Exclusive Shelf"] == "read"
+            shelves["library" if read else "antilibrary"].append({
+                "title": title,
+                "author": author,
+                "rating": fmt_rating(RATING_OVERRIDES.get(title, row["My Rating"])),
+                "isbn": isbn,
+                "review_path": get_book_review_path(title, author),
+                "year_i_finished_reading": row["Date Read"].split("/")[0] or None,
+            })
+
+    for shelf, books in shelves.items():
+        (DATA / f"{shelf}.yaml").write_text(json.dumps(books, indent=4), encoding="utf-8")
+
+
 if __name__ == "__main__":
-    repo_root = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel"],
-        capture_output=True,
-        check=True,
-    ).stdout.decode("utf-8").strip()
-
-    book_reviews_directory = pathlib.Path(repo_root, "collections", "_reviews")
-    reading_data_csv_path = pathlib.Path(repo_root, "_data", "goodreads_library_export.csv")
-
-    entries = []
-    with open(reading_data_csv_path, newline="") as csvfile:
-        spamreader = csv.DictReader(csvfile, delimiter=",", quotechar='"')
-        for row in spamreader:
-            entries.append(row)
-
-    library_data = []
-    antilibrary_data = []
-    for row in entries:
-        read_count = int(row["Read Count"])
-        # TITLE_TO_ISBN takes precedence because some of the ISBNs in Goodreads data don't have cover available
-        isbn = TITLE_TO_ISBN.get(row["Title"]) or row["ISBN"][2:-1] or row["ISBN13"][2:-1]
-        review_path = get_book_review_path(
-            book_reviews_directory=book_reviews_directory,
-            title=row["Title"],
-            author=row["Author"]
-        )
-        if review_path == "neal-stephenson":
-            raise RuntimeError("what")
-        entry = {
-            "title": row["Title"],
-            "author": row["Author"],
-            "rating": fmt_rating(RATING_OVERRIDES[row["Title"]]) if RATING_OVERRIDES.get(row["Title"]) else fmt_rating(row["My Rating"]),
-            "isbn": isbn,
-            "review_path": review_path,
-            "year_i_finished_reading": row["Date Read"].split("/")[0] if row["Date Read"] else None,
-        }
-
-        if not isbn:
-            print(entry["title"] + " is missing its ISBN.")
-
-        passes_filters = (
-                entry["author"] not in IGNORED_AUTHORS
-        )
-        if not passes_filters:
-            continue
-
-        have_read = (
-            # All books I've at least started will pass this filter
-            read_count > 0 and
-            # only books that I've finished reading show up on this shelf in Goodreads
-            row["Exclusive Shelf"] == "read"
-        )
-        if have_read:
-            library_data.append(entry)
-        else:
-            antilibrary_data.append(entry)
-
-    library_data_output_path = pathlib.Path(repo_root, "_data", "library.yaml")
-    with open(library_data_output_path, "w") as f:
-        json.dump(library_data, f, indent=4)
-
-    antilibrary_data_output_path = pathlib.Path(repo_root, "_data", "antilibrary.yaml")
-    with open(antilibrary_data_output_path, "w") as f:
-        json.dump(antilibrary_data, f, indent=4)
+    main()

@@ -1,0 +1,43 @@
+<section id="library-section" class="{% if include.read %}read{% endif %}">
+  {% for book in include.books limit:include.limit %}
+    {% if include.read and book.review_path %}
+      {% assign url = book.review_path | prepend: '/reviews/' | relative_url %}
+    {% else %}
+      {% assign url = book.isbn | prepend: 'https://openlibrary.org/isbn/' %}
+    {% endif %}
+    <a target="_blank" rel="noopener noreferrer" href="{{ url }}" data-rating="{{ book.rating | remove: '☆' | size }}">
+      <img alt="" src="{{ site.baseurl }}/images/book-covers/{{ book.isbn }}.jpg" data-isbn="{{ book.isbn }}">
+      <h4>{{ book.title | escape }}</h4>
+      <h6>{{ book.author | escape }}</h6>
+      {% if include.read %}<h6>{{ book.rating }}</h6>{% endif %}
+    </a>
+  {% endfor %}
+</section>
+
+<script type="module">
+  const placeholder = "{{ '/images/placeholder-book-cover.png' | relative_url }}";
+  for (const cover of document.querySelectorAll('#library-section img')) {
+    function showPlaceholder() {
+      cover.onerror = cover.onload = null;
+      cover.src = placeholder;
+    }
+    function tryOpenLibrary() {
+      cover.onerror = showPlaceholder;
+      cover.src = `https://covers.openlibrary.org/b/ISBN/${cover.dataset.isbn}-L.jpg?default=false`;
+    }
+    cover.onerror = tryOpenLibrary;
+    cover.onload = () => { if (cover.naturalWidth < 20) showPlaceholder(); };
+    if (cover.complete && cover.naturalWidth < 20) tryOpenLibrary();
+  }
+</script>
+
+<style>
+  #library-section { display: flex; justify-content: space-between; flex-wrap: wrap; }
+  #library-section.read { justify-content: center; gap: 40px; }
+  #library-section a { color: #333; width: 200px; padding-top: 5%; }
+  #library-section img { border-radius: 4px; transition: transform .2s ease-in-out; }
+  #library-section img:hover { transform: scale(1.02); }
+  #book-sort { display: flex; justify-content: flex-end; gap: 20px; }
+  #book-sort button { outline: 1px solid; border-radius: 5px; color: gray; }
+  #book-sort button[aria-pressed=true] { color: black; }
+</style>

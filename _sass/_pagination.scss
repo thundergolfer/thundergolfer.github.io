@@ -1,31 +1,10 @@
 .pagination {
-  font-size: 1rem;
-  font-family: $font-family;
-  font-weight: 300;
-  text-align: center;
-}
+  display: flex;
+  justify-content: space-between;
+  margin: 2rem 0 .5rem;
 
-.pagination a, .pagination .disabled {
-  -webkit-transition: all 0.2s ease-in-out;
-  -moz-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  color: #111333;
-}
-
-.pagination .button {
-  font-size: 1rem;
-  font-weight: 300;
-  letter-spacing: 1px;
-}
-
-.button-disabled {
-  opacity: 0.55;
-  background-color: #999;
-}
-
-.button-disabled:hover,
-.button-disabled:active,
-.button-disabled:focus {
-  cursor: not-allowed;
-  background-color: #999;
+  svg { width: 5rem; height: 5rem; display: block; }
+  span { opacity: .3; }
+  a { transition: transform .2s ease-in-out; }
+  a:hover { transform: scale(1.1); }
 }

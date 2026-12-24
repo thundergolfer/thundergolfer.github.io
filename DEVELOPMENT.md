@@ -4,15 +4,19 @@ This information is only really useful for the site owner.
 
 ### Build, Test, Local-Dev
 
-#### Install
+Use Ruby 3.3 or newer and Bundler. From the repository root, run
 
-`bundle install`
+```bash
+bundle install
+bundle exec jekyll build
+bundle exec jekyll serve
+```
 
-#### Run Locally
-
-`bundle exec jekyll server`
+The local build uses Jekyll 3.10 with GitHub Flavored Markdown, pagination and sitemap generation. The theme and browser scripts need no separate build step.
 
 ### Library/Anti-Library
+
+Both book scripts use only the Python 3 standard library.
 
 #### Updating Book Data
 
@@ -46,7 +50,7 @@ This script:
 
 **Fallback mechanism:**
 1. Pages try to load local cover: `/images/book-covers/{isbn}.jpg`
-2. If local cover fails, falls back to OpenLibrary: `http://covers.openlibrary.org/b/ISBN/{isbn}-L.jpg`
+2. If local cover fails, falls back to OpenLibrary: `https://covers.openlibrary.org/b/ISBN/{isbn}-L.jpg?default=false`
 3. If OpenLibrary fails, JavaScript replaces with placeholder: `/images/placeholder-book-cover.png`
 
 **Note:** Commit the downloaded covers to git so they're served via the CDN.

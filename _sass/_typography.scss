@@ -1,19 +1,62 @@
-html {
-  font-size: $base-font-size;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-new-york);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1em;
+  margin-bottom: .5em;
+}
+
+h1 { font-size: 2.8rem; }
+h2, .h2 { font-size: 1.6rem; }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.2rem; }
+h5 { font-size: .975rem; }
+h6 { font-size: .85rem; }
+
+p, dl, ol, ul {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+ol, ul { padding-left: 2rem; }
+ol ul, ul ol, ol ol, ul ul { margin-bottom: 0; }
+
+blockquote {
+  border-left: 5px solid #7a7a7a;
+  padding-left: 1em;
+}
+
+@media screen and (min-width: 32em) {
+  blockquote {
+    margin-left: 1rem;
+    padding-inline: 1rem;
+  }
+}
+
+blockquote footer {
+  color: #7a7a7a;
+  font-size: 1.2rem;
+  font-style: normal;
+  text-align: left;
+  padding: 0;
+  margin: 1% 0 0;
+}
+
+blockquote p {
+  color: #333;
+  margin-bottom: 0;
 }
 
 abbr {
-  border-bottom: $abbr-border-bottom;
+  border-bottom: 1px black dotted;
   cursor: help;
 }
 
-small,
-.small {
-  font-size: 0.707rem;
-}
+small, .small { font-size: 0.707rem; }
+sub, sup { position: relative; }
 
 sup {
-  position: relative;
   vertical-align: middle;
   top: -0.9ex;
 }

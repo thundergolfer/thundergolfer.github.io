@@ -2,80 +2,48 @@
 layout: default
 ---
 
-{% assign minutes = content | strip_html | number_of_words | divided_by: 180 %}
-{% if minutes == 0 %} {% assign minutes = 1 %} {% endif %}
+{% assign minutes = content | strip_html | number_of_words | divided_by: 180 | at_least: 1 %}
 
 <div class="post-header mb2">
   <h1>{{ page.title }}</h1>
-  <span class="post-meta">{{ page.date | date: site.date_format }}</span><br />
+  <span class="post-meta">{{ page.date | date: site.date_format }}</span><br>
   {% if page.update_date %}
-  <span class="post-meta"
-    >{{ site.text.post.updated }}: {{ page.update_date | date: site.date_format
-    }}</span
-  ><br />
+    <span class="post-meta">{{ site.text.post.updated }}: {{ page.update_date | date: site.date_format }}</span><br>
   {% endif %}
-  <span class="post-meta small">
-    {% if page.minutes %} {{ page.minutes }} {{ site.text.post.minute_read }} {%
-    else %} {{ minutes }} {{ site.text.post.minute_read }} {% endif %}
-  </span>
+  <span class="post-meta small">{{ page.minutes | default: minutes }} {{ site.text.post.minute_read }}</span>
 </div>
 
 <div class="post-body">
-<article class="post-content{% if page.side_footnotes %} has-side-footnotes{% endif %}">{{ content }}</article>
+  <article class="post-content{% if page.side_footnotes %} has-side-footnotes{% endif %}">{{ content }}</article>
 
-{% if site.show_post_footers %} {% include post_footer.html %} {% endif %} {% if
-site.show_subscribe_cta %} {% include subscribe.html %} {% endif %}
+  {% include post_footer.html %}
+  {% include subscribe.html %}
 
-<hr />
+  <hr />
 
-{% if site.show_related_posts %}
-<div class="relatedPosts">
-  <h2>{{ site.text.post.related_posts }}</h2>
-
-  {% assign maxRelated = 4 %} {% assign minCommonTags = 1 %} {% assign
-  maxRelatedCounter = 0 %} {% for post in site.posts %} {% assign sameTagCount =
-  0 %} {% assign commonTags = '' %} {% for category in post.categories %} {% if
-  post.url != page.url %} {% if page.categories contains category %} {% assign
-  sameTagCount = sameTagCount | plus: 1 %} {% capture tagmarkup %}
-  <span class="label label-default">{{ category }}</span> {% endcapture %} {%
-  assign commonTags = commonTags | append: tagmarkup %} {% endif %} {% endif %}
-  {% endfor %} {% if sameTagCount >= minCommonTags %}
-  <div>
-    <h4>
-      <a class="dark-gray" href="{{ site.baseurl }}{{ post.url }}"
-        >{{ post.title }}</a
-      >
-      <span class="post-meta" style="display: inline-block"
-        >({{ post.date | date: site.date_format }})</span
-      >
-    </h4>
+  <div class="relatedPosts">
+    <h2>{{ site.text.post.related_posts }}</h2>
+    {%- assign related = "" | split: "" -%}
+    {%- for post in site.posts -%}
+      {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+      {%- for category in post.categories -%}
+        {%- if page.categories contains category -%}
+          {%- assign related = related | push: post -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if related.size == 4 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if related.size == 0 -%}
+      {%- if page.next -%}{%- assign related = related | push: page.next -%}{%- endif -%}
+      {%- if page.previous -%}{%- assign related = related | push: page.previous -%}{%- endif -%}
+    {%- endif -%}
+    {% for post in related %}
+      <h4>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="post-meta">({{ post.date | date: site.date_format }})</span>
+      </h4>
+    {% endfor %}
   </div>
-  {% assign maxRelatedCounter = maxRelatedCounter | plus: 1 %} {% if
-  maxRelatedCounter >= maxRelated %} {% break %} {% endif %} {% endif %} {%
-  endfor %} {% if maxRelatedCounter == 0 %} {% if page.next.url %}
-  <div>
-    <h4>
-      <a class="dark-gray" href="{{page.next.url}}">{{page.next.title}}</a>
-      <span class="post-meta" style="display: inline-block"
-        >({{ page.next.date | date: site.date_format }})</span
-      >
-    </h4>
-  </div>
-  {% endif %} {% if page.previous.url %}
-  <div>
-    <h4>
-      <a class="dark-gray" href="{{page.previous.url}}"
-        >{{page.previous.title}}</a
-      >
-      <span class="post-meta" style="display: inline-block"
-        >({{ page.previous.date | date: site.date_format }})</span
-      >
-    </h4>
-  </div>
-  {% endif %} {% endif %}
-</div>
-
-<hr />
-
-{% endif %}
+  <hr />
 </div>

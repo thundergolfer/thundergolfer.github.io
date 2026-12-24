@@ -12,7 +12,7 @@ tags: blog
   {% if posts_count > 0 %}
   <div class="posts">
     {% for post in paginator.posts %}
-      <div class="post py3" {% if post.hidden == true %}style="display: none;"{% endif %}>
+      <div class="post" {% if post.hidden == true %}style="display: none;"{% endif %}>
         <p class="post-meta">
           <span>{{ post.date | date: site.date_format }}</span>
           {% if post.tags contains "popular" %}
@@ -29,8 +29,9 @@ tags: blog
       </div>
     {% endfor %}
   </div>
-  {% include pagination.html %} {% if site.show_subscribe_cta %} {% include
-  subscribe.html %} {% endif %} {% else %}
+  {% include pagination.html %}
+  {% include subscribe.html %}
+  {% else %}
   <h1 class="center">{{ site.text.index.coming_soon }}</h1>
   {% endif %}
 </div>

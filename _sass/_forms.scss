@@ -1,106 +1,75 @@
-input,
-select,
-textarea,
-fieldset {
-  font-size: $form-field-font-size;
-  margin-top: 0;
-  margin-bottom: $space-1;
+button, input, select, textarea {
+  font: inherit;
+  box-sizing: border-box;
 }
 
-input[type=text],
-input[type=datetime],
-input[type=datetime-local],
-input[type=email],
-input[type=month],
-input[type=number],
-input[type=password],
-input[type=search],
-input[type=tel],
-input[type=time],
-input[type=url],
-input[type=week] {
-  box-sizing: border-box;
-  height: $form-field-height;
-  padding: $form-field-padding-y $form-field-padding-x;
+button {
+  cursor: pointer;
+  display: inline-block;
+  line-height: 1.125rem;
+  padding: .5rem 1rem;
+  margin: 0;
+  background: $background;
+  border: 1px solid transparent;
   vertical-align: middle;
-  -webkit-appearance: none;
+  appearance: none;
 }
 
-select {
-  box-sizing: border-box;
-  line-height: 1;
-  padding: $form-field-padding-y $form-field-padding-x;
+input, select, textarea {
+  font-size: 0.75rem;
+  margin: 0 0 .5rem;
+  line-height: normal;
 }
 
-select:not([multiple]) {
-  height: $form-field-height;
+input[type=text], input[type=search], input[type=email], select {
+  height: 2.25rem;
+  padding: .5rem;
   vertical-align: middle;
 }
 
-textarea {
-  box-sizing: border-box;
-  line-height: 1;
-  padding: $form-field-padding-y $form-field-padding-x;
+#subscribe-cta {
+  padding: 2em 0;
+  margin-top: 2.5em;
+
+  form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  input {
+    border: 2px solid #000;
+    border-radius: .5rem;
+    padding: .75rem 1rem;
+    font: 1em monospace;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  input[type=email] {
+    min-width: 5rem;
+    flex: 1;
+  }
+
+  input[type=submit] {
+    background: black;
+    color: white;
+    font-weight: bold;
+    padding-inline: 1.5rem;
+    cursor: pointer;
+
+    &:hover { background: $blue; }
+    &:disabled { cursor: not-allowed; background: #444; }
+    &.pulse { animation: pulsecolor 2s infinite; }
+    &.error { background: red; }
+  }
+
+  p:empty { display: none; }
+  p { margin-top: 1em; color: #15803d; }
+  form:has(.error) + p { color: #f70f1c; }
 }
 
-.form-stacked input,
-.form-stacked textarea,
-.form-stacked select {
-  width: 100%;
-}
-
-.field-light {
-  background-color: white;
-  transition: box-shadow .2s ease;
-  border-style: solid;
-  border-width: $border-width;
-  border-color: $border-color;
-  border-radius: 0;
-}
-
-.field-light:focus {
-  outline: none;
-  border-color: $blue;
-  box-shadow: 0 0 2px rgba($blue,.5);
-}
-
-.field-light:disabled {
-  color: $mid-gray;
-  background-color: $darken-2;
-}
-
-.field-light:read-only:not(select) {
-  background-color: $darken-2;
-}
-
-.field-light:invalid {
-  border-color: $red;
-}
-
-.field-light.is-success {
-  border-color: $green;
-}
-
-.field-light.is-warning {
-  border-color: $yellow;
-}
-
-.field-light.is-error {
-  border-color: $red;
-}
-
-
-.radio-light,
-.checkbox-light {
-  transition: box-shadow .2s ease;
-}
-
-.radio-light {
-  border-radius: 50%;
-}
-
-.radio-light:focus,
-.checkbox-light:focus {
-  outline: none;
-  box-shadow: 0 0 2px rgba($blue, .5);
+@keyframes pulsecolor {
+  0%, 100% { background: #222; }
+  50% { background: #4285f4; }
 }

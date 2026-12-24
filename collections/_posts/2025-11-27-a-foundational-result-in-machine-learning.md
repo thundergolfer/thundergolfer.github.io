@@ -4,7 +4,6 @@ title:      "\"A Foundational Result in Machine Learning\""
 date:       2025-11-27
 summary:    Diving into single-layer perceptrons and basic information theory.
 categories: machine-learning information-theory rnn
-mathjax: true
 ---
 
 > A foundational result in machine learning is that a single-layer perceptron with N<sup>2</sup> parameters can store at least 2 bits of information per parameter ([Cover, 1965](http://webcourse.cs.technion.ac.il/236941/Winter2012-2013/ho/WCFiles/Cover65.pdf); [Gardner, 1988](http://iopscience.iop.org/article/10.1088/0305-4470/21/1/030/pdf); [Baldi & Venkatesh, 1987](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.58.913)). More precisely, a perceptron can implement a mapping from 2N, N-dimensional, input vectors to arbitrary N-dimensional binary output vectors, subject only to the extremely weak restriction that the input vectors be in general position.
@@ -42,9 +41,14 @@ Information exists in contrast to uncertainty. Given a unknown variable or set o
 
 A 8-sided die on the other hand has `8` equally possible outcomes. So for a die throw, predicting the value of the unknown variable is 'harder'. How is this extra uncertainty quantified? *Entropy* is the equation that defines uncertainty. This is the equation for Entropy, where `X` is the uncertain outcome, and `p(x)` is the probability distribution over the values that outcome can take. In our examples things are simple, because all potential values of the outcome are equally likely.
 
-$$
-H_X \equiv - \sum_{x \in X} p(x) \log_2 p(x)
-$$
+<math display="block" aria-label="H sub X equals the negative sum over x in X of p of x times log base two of p of x">
+  <msub><mi>H</mi><mi>X</mi></msub>
+  <mo>≡</mo><mo>−</mo>
+  <munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>X</mi></mrow></munder>
+  <mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+  <msub><mi>log</mi><mn>2</mn></msub>
+  <mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+</math>
 
 Each outcome of the die throw has a probability of `1/8` so summing over each outcome in `X` we get 3 (it becomes `-((1/8 * -3) + (1/8 * -3) + ...)` ). The entropy of a die throw is `3`. The entropy of a coin is `1`, because we sum over two outcomes of probability `1/2`. With outcome sets of equal probability, the entropy value is nice and clean, the logarithm (base 2) of the number of outcomes.
 

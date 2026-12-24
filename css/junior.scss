@@ -1,5 +1,4 @@
 ---
-# The scss file which include files from _sass/
 ---
 @charset "UTF-8";
 
@@ -11,24 +10,14 @@
 */
 
 @import 'variables';
-
 @import 'fonts';
-
-@import 'basscss';
-
 @import 'base';
-
 @import 'links';
-@import 'positions';
-@import 'clearfix';
 @import 'code';
 @import 'forms';
 @import 'typography';
-@import 'header';
 @import 'tables';
 @import 'footer';
 @import 'posts';
-@import 'media-queries';
-@import 'measure';
 @import 'pagination';
 @import 'navigation';

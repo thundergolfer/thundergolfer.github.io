@@ -3,9 +3,6 @@ layout: default
 title: Projects & Open-Source
 tags: projects
 permalink: /projects/
-js:
-  - js/gh_projects.js
-  - js/util_buttons.js
 ---
 
 <h1>Projects</h1>
@@ -19,129 +16,28 @@ js:
 
 <h2>Active Projects</h2>
 
-<a
-  style="color: black"
-  href="https://modal.com/"
-  aria-label="Modal labs"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <div
-    class="active-project"
-    style="
-      display: flex;
-      align-items: center;
-      border-color: #999;
-      border-width: 1px;
-      border-style: solid;
-      border-radius: 5px;
-      margin-bottom: 1em;
-    "
-  >
-    <div class="">
-      <span class="sr-only">Modal labs</span>
-      <img
-        src="{{ site.url }}/images/modal_labs_logo.jpeg"
-        height="75px"
-        width="75px"
-        style="
-          min-width: 75px;
-          margin: 12.5px;
-        "
-      />
-    </div>
-    <div>
-      <h4
-        class="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100"
-      >
-        Modal
-      </h4>
-      <p class="leading-5 text-gray-700 dark:text-gray-300">
-        Your end-to-end stack for cloud compute. My day-job.
-      </p>
-    </div>
+<a class="active-project" href="https://modal.com/" target="_blank" rel="noopener noreferrer">
+  <img src="{{ '/images/modal_labs_logo.jpeg' | relative_url }}" alt="">
+  <div>
+    <h4>Modal</h4>
+    <p>Your end-to-end stack for cloud compute. My day-job.</p>
   </div>
 </a>
 
-<a
-  style="color: black"
-  href="https://whitelist.sh/"
-  aria-label="Whitelist newsfeed"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <div
-    class="active-project"
-    style="
-      display: flex;
-      align-items: center;
-      border-color: #999;
-      border-width: 1px;
-      border-style: solid;
-      border-radius: 5px;
-      margin-bottom: 1em;
-    "
-  >
-    <div style="display: flex; align-items: center">
-      <span class="sr-only">Whitelist.sh newsfeed</span>
-      <img
-        src="https://whitelist-assets.s3.amazonaws.com/0.75x/whitelist-logo-dark-ldpi.png"
-        height="100px"
-        width="100px"
-        style="min-width: 100px"
-      />
-    </div>
-    <div>
-      <h4
-        class="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100"
-      >
-        Whitelist.sh
-      </h4>
-      <p class="leading-5 text-gray-700 dark:text-gray-300">
-        An educational content feed for your long-term engineering goals.
-      </p>
-    </div>
+<a class="active-project" href="https://whitelist.sh/" target="_blank" rel="noopener noreferrer">
+  <img src="https://whitelist-assets.s3.amazonaws.com/0.75x/whitelist-logo-dark-ldpi.png" alt="">
+  <div>
+    <h4>Whitelist.sh</h4>
+    <p>An educational content feed for your long-term engineering goals.</p>
   </div>
 </a>
 
-<a
-  style="color: black"
-  href="https://ddiaflashcards.com/"
-  aria-label="DDIA flashcards"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <div
-    class="active-project"
-    style="
-      display: flex;
-      align-items: center;
-      border-color: #999;
-      border-width: 1px;
-      border-style: solid;
-      border-radius: 5px;
-    "
-  >
-    <div style="display: flex; align-items: center">
-      <span class="sr-only">DDIA Flashcards</span>
-      <img
-        src="https://d1wqzb5bdbcre6.cloudfront.net/6f99c62f0006e13e54286791513157f25e462dba7a17ae271b1dfc4f030cd010/68747470733a2f2f66696c65732e7374726970652e636f6d2f6c696e6b732f4d44423859574e6a644638785356706862314a4c516d5a5859336c7552335a3466475a7358327870646d5666616a4d7965465234616e6c5a5746527256574e6a56554e4c53454643516a424a30307257336557767742"
-        height="75px"
-        width="75px"
-        style="min-width: 75px; border-radius: 0.25em; margin: 12.5px"
-      />
-    </div>
-    <div>
-      <h4
-        class="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100"
-      >
-        DDIA Flashcards
-      </h4>
-      <p class="leading-5 text-gray-700 dark:text-gray-300">
-        Flashcards to help with learning the insights of Kleppmann's Designing
-        Data Intensive Applications textbook.
-      </p>
-    </div>
+<a class="active-project" href="https://ddiaflashcards.com/" target="_blank" rel="noopener noreferrer">
+  <img src="https://d1wqzb5bdbcre6.cloudfront.net/6f99c62f0006e13e54286791513157f25e462dba7a17ae271b1dfc4f030cd010/68747470733a2f2f66696c65732e7374726970652e636f6d2f6c696e6b732f4d44423859574e6a644638785356706862314a4c516d5a5859336c7552335a3466475a7358327870646d5666616a4d7965465234616e6c5a5746527256574e6a56554e4c53454643516a424a30307257336557767742" alt="">
+  <div>
+    <h4>DDIA Flashcards</h4>
+    <p>Flashcards to help with learning the insights of Kleppmann's Designing
+      Data Intensive Applications textbook.</p>
   </div>
 </a>
 
@@ -149,50 +45,22 @@ js:
 
 <h2>Public Repos</h2>
 
-<div id="display-projects"></div>
-
-<div class="circle-button">
-  <div
-    class="top-circle"
-    data-sr-id="80"
-    style="
-      visibility: visible;
-      -webkit-transform: scale(1);
-      opacity: 1;
-      transform: scale(1);
-      opacity: 1;
-      -webkit-transition: -webkit-transform 0.5s cubic-bezier(0.6, 0.2, 0.1, 1)
-          0s,
-        opacity 0.5s cubic-bezier(0.6, 0.2, 0.1, 1) 0s;
-      transition: transform 0.5s cubic-bezier(0.6, 0.2, 0.1, 1) 0s,
-        opacity 0.5s cubic-bezier(0.6, 0.2, 0.1, 1) 0s;
-    "
-  >
-    <img src="{{ site.url }}/images/logos/top.png" />
-  </div>
+<div id="display-projects" data-username="{{ site.github_username }}">
+  <p>🚧 Hold on tight, digging out {{ site.github_username }}'s repositories... 🚧</p>
+  <p hidden>😖 Unable to retrieve projects. Try going directly to <a href="https://github.com/{{ site.github_username }}">github.com/{{ site.github_username }}</a>.</p>
 </div>
 
-{% for js in page.js %}
-<script type="text/javascript">
-  {% include {{ js }} %}
-</script>
-{% endfor %}
+<template id="repo">
+  <div class="repo">
+    <h4><a class="name"></a></h4>
+    <span class="stats">
+      <span class="lang"></span>
+      <span class="tag">Stars</span> <a class="numbertag stars"></a>
+      <span class="tag">Forks</span> <a class="numbertag forks"></a>
+    </span>
+    <p></p>
+  </div>
+</template>
 
-<script src="https://cdn.jsdelivr.net/emojione/3.0.3/lib/js/emojione.min.js"></script>
-<script type="text/javascript">
-  $(function () {
-    $("#display-projects").getRepos(
-      "thundergolfer"
-    ); /* Add your github username. */
-  });
-</script>
-
-<style>
-  .active-project {
-    transition: all 0.2s ease-in-out;
-  }
-
-  .active-project:hover {
-    transform: scale(1.01);
-  }
-</style>
+{% include back_to_top.html %}
+<script type="module" src="{{ '/js/gh_projects.js' | relative_url }}"></script>

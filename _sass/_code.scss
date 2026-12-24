@@ -1,42 +1,31 @@
-pre,
-pre code {
-  background-color: transparent;
-  border-radius: $pre-border-radius;
-}
-
-pre,
-code {
+pre, code, samp {
   font-family: $monospace-font-family;
   font-size: 0.95em;
 }
 
 code {
-  color: #666666;
+  color: #666;
+  background-color: $lighter-gray;
+  border-radius: 3px;
 }
 
+pre code { background: transparent; }
+
 pre {
+  margin: 0 0 0.88em;
   padding: 1.125em;
   line-height: 1.11;
-  overflow-x: scroll;
-  margin-bottom: 0.88em;
-  background-color: $pre-background-color;
+  overflow-x: auto;
+  background-color: #fafafa;
+  counter-reset: line-numbering;
+  white-space: pre;
+  word-break: inherit;
+  word-wrap: inherit;
 }
 
 .highlight .p {
   font-size: 1.125rem;
   line-height: 1;
-}
-
-pre {
-    counter-reset: line-numbering;
-    white-space: pre;
-    overflow-x: auto;
-    word-break: inherit;
-    word-wrap: inherit;
-}
-
-pre a {
-    background-image: none;
 }
 
 pre a::before {
@@ -50,11 +39,6 @@ pre a::before {
   color: $light-gray;
   margin-right: 16px;
   font-size: 13px;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
 }
 
@@ -70,64 +54,12 @@ pre a:only-of-type::before {
   padding: 10px;
 }
 
-// Code copy button styles
-.code-block-wrapper {
-  position: relative;
-  margin-bottom: 0.88em;
-}
-
-.code-block-wrapper pre {
-  margin-bottom: 0;
-}
-
-.copy-code-button {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 8px;
-  background-color: rgba(255, 255, 255, 0.9);
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-  color: #333;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  z-index: 10;
-}
-
-.code-block-wrapper:hover .copy-code-button {
-  opacity: 1;
-}
-
-.copy-code-button:hover {
-  background-color: #fff;
-  border-color: #999;
-}
-
-.copy-code-button:active {
-  transform: scale(0.95);
-}
-
-.copy-code-button.copied {
-  background-color: #4caf50;
-  color: white;
-  border-color: #4caf50;
-}
-
-.copy-icon {
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.copy-icon svg {
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
+// Rouge token colors
+.highlight {
+  .c, .cs, .cm, .cp, .c1 { color: #777; font-style: italic; }
+  .k, .kc, .kd, .kn, .kr, .kt, .kp, .nc, .no, .o { color: $dark-blue; }
+  .na, .nd, .ni, .ne, .nf, .nl, .nn, .nx { color: #111; }
+  .mi, .il, .nb, .sr { color: #009f06; }
+  .s, .sb, .sc, .sd, .s2, .s3, .sh, .si, .sx, .s1 { color: #f95020; }
+  .ss { color: #f92080; }
 }

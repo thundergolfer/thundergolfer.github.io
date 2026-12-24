@@ -1,58 +1,63 @@
-@charset "UTF-8";
 /*!
-
-Junior Theme
-
-A striking black-white Jekyll theme to be used as a blog, portfolio.
-
-Built upon BASSCSS (http://jxnblk.github.io/basscss).
-
-Crafted with <3 by Jonathon Belotti (@jonobelotti_IO) - ©2017 Jonathon Belotti
-MIT License http://opensource.org/licenses/MIT
-
-*/
+ * Junior Theme ©2017 Jonathon Belotti
+ * Base styles adapted from Basscss ©2014 Brent Jackson
+ * MIT License http://opensource.org/licenses/MIT
+ */
 
 :root {
   --font-new-york: "New York", "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-new-york);
-}
-
 html, body {
-  z-index: -10;
-  height: auto;
   min-height: 100%;
+  margin: 0;
+  background-color: $background;
 }
 
-img {
-  max-width: 100%;
-}
+html { font-size: 16px; }
 
-em img {
-  max-width: 100%;
-  margin-left: 0;
+@media screen and (min-width: 48em) and (max-width: 63.99em) {
+  html { font-size: 18px; }
 }
 
 body {
-          box-sizing: border-box;
-     -moz-box-sizing: border-box;
-  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  font-family: $font-family;
+  line-height: 1.75;
+  color: #111;
 }
 
-.wave {
-  display: inline-block;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-  
-  &:hover {
-    animation: wave-animation 1.2s ease-in-out;
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-wrap {
+  flex: 1;
+  padding: 1rem;
+}
+
+.measure {
+  margin: 0 auto;
+  max-width: $measure-width;
+}
+
+img { max-width: 100%; }
+svg { max-height: 100%; }
+
+@media screen and (min-width: 78em) {
+  em img {
+    max-width: $measure-width + 14;
+    margin-left: -7em;
   }
 }
 
-@keyframes wave-animation {
-  0%, 100% { transform: rotate(0deg); }
-  10%, 30%, 50%, 70%, 90% { transform: rotate(14deg); }
-  20%, 40%, 60%, 80% { transform: rotate(-8deg); }
+hr {
+  border: 0;
+  border-bottom: 1px solid $light-gray;
+  margin-block: 2rem;
 }
+
+.center { text-align: center; }
+.mb2 { margin-bottom: 1rem; }

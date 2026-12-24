@@ -1,52 +1,52 @@
-.site {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -webkit-flex-direction: column;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  min-height: 100vh;
-}
-
 footer {
-  background-color: $footer-bg-color;
-  color: $footer-color;
-  font-size: $footer-font-size;
-  font-weight: $footer-font-weight;
-  padding: $footer-padding;
+  background-color: $background;
+  color: #000;
+  font-size: .85rem;
+  font-weight: 300;
+  padding: 2rem;
+  margin-bottom: 30px;
   text-align: center;
 }
 
-.circle-button .top-circle {
-    width: 100px;
-    height: 100px;
-    background: #000;
-    border-radius: 50px;
-    margin: 0 auto;
-    display: block;
+.footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.circle-button .top-circle, .down-circle, .down-circle-click, .home .contact-btn, nav .nav-jr {
-    cursor: pointer;
+.footer-each {
+  margin: 0 2%;
+  width: 19em;
 }
 
-.circle-button:last-child {
-    margin-right: 0;
+.footer-each a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 300;
+}
+
+.footer-each span { position: relative; }
+
+@media screen and (max-width: 1000px) {
+  footer h5 { font-size: 1.8em; }
 }
 
 .circle-button {
-    float: left;
-    display: block;
-    margin-right: 2.35765%;
-    width: 100%;
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 50%;
 }
 
-.circle-button .top-circle img {
-    width: 80%;
-    display: block;
-    margin: 0 auto;
-    padding-top: 28px;
+.circle-button img {
+  width: 80%;
+  display: block;
+  margin: 0 auto;
+  padding-top: 28px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.circle-button) { scroll-behavior: smooth; }
 }

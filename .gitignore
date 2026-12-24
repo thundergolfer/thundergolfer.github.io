@@ -18,7 +18,4 @@ vendor/
 ########
 # Python
 ########
-**/poetry.lock
-**/media
-
 **/__pycache__

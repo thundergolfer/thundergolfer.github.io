@@ -1,5 +1,5 @@
 a {
-  color: $link-color;
+  color: $blue;
   text-decoration: underline;
   text-decoration-color: $lighter-gray;
   text-underline-offset: 5px; // Adding vertical gap between the text and the underline
@@ -10,37 +10,29 @@ a:hover,
 a:focus,
 a:active {
   border: 0;
-  color: $link-hover-color;
+  color: $dark-blue;
   text-decoration: underline;
   text-decoration-color: darken($lighter-gray, 20%);
   text-underline-offset: 7px; // Drop down the underline a bit more
   text-decoration-thickness: 2px; // Make the underline thicker
 }
 
-// Correct issues with buttons
-button,
-.button {
-  text-shadow: none;
-  background-image: none;
+article :is(h2, h3, h4, h5, h6):has(> .heading-link) {
+  position: relative;
 }
 
-.button:hover,
-.button:focus,
-.button:active {
-  color: white;
-  text-shadow: none;
-  background-image: none;
-}
-
-.anchorjs-link {
+.heading-link {
+  position: absolute;
+  right: 100%;
+  padding-right: .2em;
   color: #aaa;
+  opacity: 0;
+  text-decoration: none;
 }
 
-.anchorjs-link:hover,
-.anchorjs-link:focus,
-.anchorjs-link:active{
-    border: 0;
-    color: $link-color;
-    text-shadow: none;
-    background-image: none;
+.heading-link::before { content: "#"; }
+
+:hover > .heading-link, .heading-link:focus {
+  opacity: 1;
+  text-decoration: none;
 }

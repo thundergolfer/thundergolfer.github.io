@@ -1,108 +1,64 @@
-#display-projects dl dt a {
+a.active-project, .repo {
+  border: 1px solid #999;
+  border-radius: 5px;
   color: black;
 }
 
-#display-projects dl dt a:hover {
-  color: #0076df;
+.active-project {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1em;
+  transition: transform 0.2s ease-in-out;
 }
 
-dt {
-  	margin-bottom: 5%;
-	border: solid 1px #999;
-	border-radius: 5px;
-	padding: 2%;
+.active-project:hover { transform: scale(1.01); }
+
+.active-project img {
+  width: 75px;
+  margin: 12.5px;
+  border-radius: 0.25em;
+  flex-shrink: 0;
 }
 
-dt p {
-	font-weight: 100;
-}
+#display-projects > p { text-align: center; margin: 20% 0; }
+.repo { padding: 2%; margin-bottom: 5%; overflow-wrap: anywhere; }
+.repo h4 { display: inline; padding-right: 2%; }
+.repo p { padding-top: 2%; font-weight: 100; }
+.repo a { color: black; }
+.repo a:hover { color: #0076df; }
 
-@media screen and (min-width: 770px) {
-	.clients .top-circle {
-		margin-bottom: 100px;
-	}
-}
-
-.circle-button .top-circle {
-    width: 100px;
-    height: 100px;
-    background: #000;
-    border-radius: 50px;
-    margin: 0 auto;
-    display: block;
-}
-
-.circle-button .top-circle, .down-circle, .down-circle-click, .home .contact-btn, nav .nav-jr {
-    cursor: pointer;
-}
-
-.circle-button:last-child {
-    margin-right: 0;
-}
-
-.circle-button {
-    float: left;
-    display: block;
-    margin-right: 2.35765%;
-    width: 100%;
-}
-
-.circle-button .top-circle img {
-    width: 80%;
-    display: block;
-    margin: 0 auto;
-    padding-top: 28px;
-}
-
-/* For Stars/Forks */
-/* --------------- */
-.tag, .lang {
-	border-top-left-radius: 5px;
-	border-bottom-left-radius: 5px;
-	white-space:nowrap;
-	position:relative;
-	margin:0 0px 0 0px;
-	displaY:inline-block;
-	height: 40px;
-	padding: 0 25px 0 10px;
-	background:#E8EDF0;
-	color:#999;
-	line-height: 40px;
+.stats, .lang, .tag, .repo .numbertag {
+  display: inline-block;
+  line-height: 40px;
 }
 
 .lang {
-	border-radius: 10px;
-    display: inline-block;
-    *display:inline; /* ie 7 fix */
-    vertical-align: top;
-	position:relative;
-	display:inline-block;
-	padding: 0 0px 0 10px;
-	color:#999;
+  vertical-align: top;
+  height: 40px;
+  width: 10px;
+  border-radius: 10px;
 }
 
-.numbertag{
-	border-top-right-radius: 5px;
-	border-bottom-right-radius: 5px;
-	white-space:nowrap;
-	position:relative;
-	margin:0 0px 0 0px;
-  	margin-right: 10px;
-  	margin-left: -5px;
-	display:inline-block;
-	height: 40px;
-	padding: 0 25px 0 15px;
-	background: #000;
-	color: #fff;
-	line-height: 40px;
+.tag {
+  padding: 0 25px 0 10px;
+  border-radius: 5px 0 0 5px;
+  background: #e8edf0;
+  color: #999;
 }
-.numbertag:after{
-	position:absolute;
-	content:"";
-	left:-20px;
-	width: 1px;
-	height:0px;
-	border-right: 20px solid #000;
-	border-top:  20px solid transparent;
-	border-bottom:  20px solid transparent;
+
+.repo .numbertag {
+  position: relative;
+  margin: 0 10px 0 -5px;
+  padding: 0 25px 0 15px;
+  border-radius: 0 5px 5px 0;
+  background: #000;
+  color: #fff;
+}
+
+.numbertag::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  border-block: 20px solid transparent;
+  border-right: 20px solid #000;
 }

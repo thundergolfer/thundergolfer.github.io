@@ -1,21 +1,13 @@
----
-layout: compress
----
 <!DOCTYPE html>
 <html lang="en">
 {% include head.html %}
 <body class="site{% if page.tags contains 'home' %} home{% endif %}{% if page.layout == 'post' %} post-page{% endif %}">
   {% include header.html %}
-  <div class="site-wrap">
-
-
-    <div class="post p2 p-responsive wrap" role="main">
-      <div class="measure">
-        {{ content }}
-      </div>
+  <main class="site-wrap post">
+    <div class="measure">
+      {{ content }}
     </div>
-  </div>
-
+  </main>
   {% include footer.html %}
 </body>
 </html>

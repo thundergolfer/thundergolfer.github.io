@@ -1,8 +1,12 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-# A simple Ruby Gem to bootstrap dependencies for setting up and
-# maintaining a local Jekyll environment in sync with GitHub Pages
-# https://github.com/github/pages-gem
-gem 'github-pages'
+# Match the GitHub Pages renderer without installing its themes and extra plugins.
+gem "jekyll", "~> 3.10.0"
+gem "kramdown-parser-gfm", "~> 1.1"
+gem "jekyll-paginate", "~> 1.1"
+gem "jekyll-sitemap", "~> 1.4"
 
-gem "webrick", "~> 1.7"
+# Jekyll 3 and its dependencies still expect these in the Ruby standard library.
+gem "base64"
+gem "bigdecimal"
+gem "logger"
