@@ -1,0 +1,176 @@
+---
+---
+@import 'variables';
+
+.stats {
+  --ink: #232927;
+  --muted: #606964;
+  --rule: #d7d8ce;
+  --blue: #087cb6;
+  --green: #268373;
+  --rust: #bb5434;
+  --slate: #61738b;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+
+  [hidden] { display: none; }
+  a { color: $dark-blue; text-decoration-color: #bad3dc; text-underline-offset: .2em; }
+  a:hover, a:focus { text-decoration-color: currentColor; }
+  header { text-align: center; }
+  h1 { margin: .16em 0 .25em; font-size: clamp(3.25rem, 7vw, 5rem); letter-spacing: -.04em; }
+  header p { max-width: 27em; margin: 0 auto .8rem; line-height: 1.5; }
+  header a { white-space: nowrap; }
+  #coverage, nav, h2 small, thead, #place {
+    font: 500 .82rem/1.55 $monospace-font-family;
+    color: var(--muted);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem .9rem;
+    margin: 2.5rem 0 0;
+    padding: .85rem 0;
+    border-block: 1px solid var(--rule);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: .76rem;
+  }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover, nav a:focus { color: $dark-blue; text-decoration: underline; }
+  section, #all-time { margin-top: 4.5rem; scroll-margin-top: 1.5rem; }
+  #visitors { margin-top: 3rem; }
+  h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem .8rem;
+    margin-bottom: 1rem;
+    font-size: 1.85rem;
+    letter-spacing: -.02em;
+  }
+  h2 small { letter-spacing: normal; white-space: nowrap; }
+  h2 small::first-letter { text-transform: uppercase; }
+  p { font-size: 1.1rem; line-height: 1.55; }
+  .note {
+    color: var(--muted);
+    margin: 1rem 0;
+    line-height: 1.45;
+    font-size: .98rem;
+  }
+
+  table { border-block: 1px solid #a0a79f; line-height: 1.4; }
+  th, td { padding: .6rem .35rem; border: 0; vertical-align: middle; line-height: 1.4; }
+  th { text-align: right; font-weight: 500; }
+  td { text-align: right; font: .9rem $monospace-font-family; }
+  tr > :first-child { text-align: left; padding-left: 0; overflow-wrap: anywhere; }
+  tr > :last-child { padding-right: 0; }
+  tbody th { font-weight: 400; }
+  tbody tr { background: linear-gradient(to right, #0a7aaf0d var(--bar, 0%), transparent 0); }
+  tbody tr:hover { background-color: #ebece3; }
+  tbody tr > * { border-top: 1px solid var(--rule); }
+  tbody tr:first-child > * { border-top-color: #b6bcb3; }
+  #counts tbody tr > th::before, .label::before {
+    content: "";
+    display: inline-block;
+    height: .58em;
+    width: .58em;
+    margin-right: .45em;
+    border-radius: 50%;
+    background: var(--series);
+    vertical-align: .075em;
+  }
+  #counts tr:nth-child(1) { --series: var(--blue); }
+  #counts tr:nth-child(2) { --series: var(--green); }
+  #counts tr:nth-child(3) { --series: var(--rust); }
+  #counts tr:nth-child(4) { --series: #b18a44; }
+
+  .wide {
+    width: calc(100vw - 6rem);
+    max-width: 68rem;
+    min-width: 100%;
+    margin-inline: 50% 0;
+    transform: translateX(-50%);
+  }
+  figure { margin: 2rem 0; }
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .7rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  output { color: var(--muted); text-align: right; font: .8rem $monospace-font-family; }
+  .plot {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    margin-top: .5rem;
+    overflow: visible;
+    cursor: crosshair;
+    touch-action: pan-y;
+    color: var(--series);
+    font: 11px $monospace-font-family;
+  }
+  .plot text { fill: var(--muted); }
+  .plot line { stroke: var(--rule); }
+  .plot .curve { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .plot .area { fill: currentColor; opacity: .1; }
+  .plot .published { stroke: var(--muted); stroke-dasharray: 3 3; }
+  .plot .cursor { stroke: currentColor; }
+  .plot .marker { fill: currentColor; stroke: $background; stroke-width: 1.5; }
+  .plot .number { fill: white; font-size: 11px; font-weight: bold; }
+  .peaks { margin: -1rem auto 3rem; max-width: 40rem; font-size: 1rem; line-height: 1.45; }
+  .peaks li { margin-top: .4rem; }
+  .peaks li::marker { font: .9rem $monospace-font-family; color: $dark-blue; }
+  .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
+  .minis figure { margin: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .minis figcaption { flex-direction: column; gap: .25rem; }
+  .minis .plot { height: 8rem; }
+  #map svg { display: block; width: 100%; }
+  #map circle { fill: #0076b986; stroke: $dark-blue; stroke-width: .8; }
+  #map circle:hover { fill: $dark-blue; }
+  #place { display: block; margin: .75rem 0; text-align: center; }
+  #performance table { margin-top: 2rem; }
+  #method { padding-top: 1rem; border-top: 1px solid var(--rule); }
+  #archive ol { list-style: none; padding: 0; font: .88rem $monospace-font-family; }
+  #archive li { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+  #archive li span:nth-child(2) {
+    flex: 1;
+    text-align: right;
+    margin-left: 1.4rem;
+    padding-left: 2rem;
+    background: linear-gradient(to right, var(--blue) var(--bar), transparent 0) left center / calc(100% - 2.3rem) .7rem no-repeat;
+  }
+}
+
+@media (max-width: 46em) {
+  .stats {
+    nav { display: grid; grid-template-columns: repeat(5, auto); text-align: center; column-gap: .4rem; font-size: clamp(.65rem, 3vw, .76rem); }
+    .minis { grid-template-columns: minmax(0, 1fr); }
+    #counts td, #counts thead { font-size: .78rem; }
+    #counts th, #counts td { padding-inline: .2rem; }
+    #counts th:first-child { padding-left: 0; }
+    th { font-size: .9rem; }
+    td { font-size: .8rem; }
+    .plot { height: 10rem; }
+  }
+}
+
+@media (max-width: 32em) {
+  .stats {
+    header p { font-size: 1rem; }
+    h2 { font-size: 1.58rem; }
+    .wide { width: 100%; }
+    #counts tr > :first-child { width: 29%; }
+    #counts tr > :last-child { width: 16%; }
+    #counts th { font-size: .8rem; }
+    #counts thead th { font-size: .72rem; }
+    #counts td { font-size: clamp(.62rem, 3vw, .8rem); }
+    #counts tbody tr > th::before { display: none; }
+    figcaption { flex-wrap: wrap; gap: .3rem; }
+    section { margin-top: 3rem; }
+  }
+}

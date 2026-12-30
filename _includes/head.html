@@ -30,6 +30,9 @@
     {% else %}
     <link rel="stylesheet" href="{{ '/css/junior.css' | relative_url }}">
     {% endif %}
+    {% if page.url == "/stats/" %}
+    <link rel="stylesheet" href="{{ '/css/stats.css' | relative_url }}">
+    {% endif %}
     {% if page.tags contains "projects" %}
     <link rel="stylesheet" href="{{ '/css/projects.css' | relative_url }}">
     {% endif %}

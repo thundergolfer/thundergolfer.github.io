@@ -1,0 +1,62 @@
+name: Daily site stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Optional first UTC date to reprocess (YYYY-MM-DD)
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: site-stats
+
+jobs:
+  update:
+    if: github.repository == 'thundergolfer/thundergolfer.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: tools/stats
+      - name: Prepare the catalog and previous summaries
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install boto3==1.45.10
+          python3 -m unittest discover -s tools/stats
+          curl --fail --silent --show-error --retry 3 https://thundergolfer.com/stats/catalog.json > "$RUNNER_TEMP/catalog.json"
+          mkdir "$RUNNER_TEMP/stats"
+          if git ls-remote --exit-code --heads origin stats-data; then
+            git fetch --depth=1 origin refs/heads/stats-data:refs/remotes/origin/stats-data
+            git show origin/stats-data:history.jsonl > "$RUNNER_TEMP/stats/history.jsonl"
+          fi
+      - name: Count requests from the private Logpush bucket
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          SINCE: ${{ inputs.since }}
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tools/stats/update.py --catalog "$RUNNER_TEMP/catalog.json" \
+            --output "$RUNNER_TEMP/stats" ${SINCE:+--since "$SINCE"}
+      - name: Publish only the two aggregate files
+        run: |
+          if git rev-parse --verify --quiet origin/stats-data; then
+            git switch -c stats-data origin/stats-data
+          else
+            git switch --orphan stats-data
+          fi
+          cp "$RUNNER_TEMP/stats/"{history.jsonl,report.json} .
+          git add -- history.jsonl report.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Update site stats on $(date -u +%F)"
+            git push origin HEAD:refs/heads/stats-data
+          fi

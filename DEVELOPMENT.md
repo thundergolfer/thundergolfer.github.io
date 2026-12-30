@@ -54,3 +54,47 @@ This script:
 3. If OpenLibrary fails, JavaScript replaces with placeholder: `/images/placeholder-book-cover.png`
 
 **Note:** Commit the downloaded covers to git so they're served via the CDN.
+
+### Site stats
+
+The [daily workflow](.github/workflows/stats.yml) reads Cloudflare Logpush files from a **private** R2 bucket at 03:17 UTC. It writes only `history.jsonl` (daily aggregates) and `report.json` (the dashboard) to a separate public `stats-data` branch. GitHub Pages still builds from `main`. The browser fetches the report from GitHub without credentials. Until it exists, `/stats/` shows the writing archive.
+
+#### Connect Cloudflare
+
+1. The account-level [HTTP Requests Logpush job to R2](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/r2/#custom-setup) is named `thundergolfer-stats`. If recreating it, select **Filtered logs** and set `ClientRequestHost` **equals** `thundergolfer.com` before submitting. Use a dedicated bucket, a bucket-scoped Object Read & Write key, default jurisdiction and daily folders under `http/`. Keep full sampling, exclude detected DDoS traffic and use newline-delimited JSON. Check [Logpush usage pricing](https://developers.cloudflare.com/logs/logpush/pricing/) and [R2 pricing](https://developers.cloudflare.com/r2/pricing/) before enabling exports.
+2. Check the job's [HTTP request fields](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/). For a custom job, use these fields and RFC3339 timestamps.
+
+   ```text
+   EdgeStartTimestamp, RayID, ClientIP, ClientRequestHost, ClientRequestSource,
+   ClientRequestMethod, ClientRequestPath, ClientRequestProtocol, ClientRequestUserAgent,
+   ClientRequestReferer, EdgeColoCode, EdgeResponseStatus, EdgeResponseContentType,
+   EdgeResponseBytes, CacheCacheStatus, EdgeTimeToFirstByteMs
+   ```
+
+   Keep raw logs outside the repository. Set a [14-day expiration rule](https://developers.cloudflare.com/r2/buckets/object-lifecycles/) on the log prefix to limit retention of IPs, user agents and referrers. The workflow only reads the bucket.
+3. Create an [R2 Object Read only key](https://developers.cloudflare.com/r2/api/tokens/) restricted to that bucket. Use [repository secrets](https://github.com/thundergolfer/thundergolfer.github.io/settings/secrets/actions) named `CLOUDFLARE_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY`. Alternatively, store just those four `KEY=value` lines in a private file outside the repo and run `gh secret set --env-file ~/.config/thundergolfer/stats.env`. Set the **Actions variable** `R2_PREFIX` to `http/`, including the trailing slash.
+4. Once `main` is published and logs have arrived, run **Daily site stats** from Actions or wait for the schedule. Verify that `/stats/catalog.json` lists the public URLs and `/stats/` shows the latest UTC date. The workflow needs permission to push to `stats-data`.
+
+Logpush starts when enabled. The initial run looks for the previous seven UTC dates. If the only requests are from today, the page shows a clearly labeled partial day until tomorrow's run. This snapshot stays out of the archive. Later runs reprocess the latest saved date for late arrivals, then catch up through yesterday. To include older available logs, supply `since` (YYYY-MM-DD) on a manual run. A day without logs leaves a gap. After the first run, if yesterday has no matching requests, the job fails and retains the previous report.
+
+#### Test locally
+
+Use Python 3.11 or newer. The unit tests and local file reader use the standard library.
+
+```bash
+python3 -m unittest discover -s tools/stats -v
+bundle exec jekyll build
+python3 tools/stats/update.py --catalog _site/stats/catalog.json \
+  --logs /path/to/private/logs --since 2026-01-01 --output /tmp/site-stats
+```
+
+For live R2, install the version of `boto3` pinned in the workflow, export the four settings and omit `--logs`. To preview a generated report, run the following commands from the repository root.
+
+```bash
+echo 'stats_url: /stats-report.json' > /tmp/stats-config.yml
+bundle exec jekyll build --config _config.yml,/tmp/stats-config.yml
+cp /tmp/site-stats/report.json _site/stats-report.json
+python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
+```
+
+The [catalog](stats/catalog.json) excludes hidden and redirected posts. Only known site paths, fixed referrer and bot labels, Cloudflare edge codes and aggregate numbers are retained. The map uses [Cloudflare locations](https://www.cloudflarestatus.com/), [OurAirports](https://ourairports.com/data/) coordinates and [Natural Earth land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Each entry in `_data/stats_edges.json` gives a city and its projected SVG coordinates. For Equal Earth (EPSG:8857) coordinates in metres, use `x = 450 + easting / 39000` and `y = 220 - northing / 39000`.

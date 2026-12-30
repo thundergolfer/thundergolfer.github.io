@@ -25,11 +25,11 @@
 #main-menu a[aria-current] { font-weight: bold; }
 
 @media (max-width: 600px) {
-  #main-menu li { margin: 0; padding-inline: 4vw; }
+  #main-menu li { margin: 0; padding-inline: 2.6vw; }
 }
 
 @media (max-width: 32em) {
-  #main-menu a { font-size: 1.35rem; }
+  #main-menu a { font-size: clamp(1rem, 5vw, 1.35rem); }
 }
 
 #main-menu a::before, .footer-each span::before {

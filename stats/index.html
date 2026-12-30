@@ -1,0 +1,114 @@
+---
+layout: default
+title: Stats
+permalink: /stats/
+summary: "Who reads thundergolfer.com, what they read, and how Cloudflare serves it."
+---
+<div class="stats" data-report="{{ site.stats_url | default: 'https://raw.githubusercontent.com/thundergolfer/thundergolfer.github.io/stats-data/report.json' | escape }}">
+  <header>
+    <h1>Stats</h1>
+    <p>Who reads this site and what they read, counted daily from Cloudflare’s request logs. <a href="#method">How I count visitors</a></p>
+    <p id="coverage" role="status"></p>
+    <noscript>Enable JavaScript to explore the daily report.</noscript>
+  </header>
+
+  <div id="report" hidden>
+    <nav aria-label="Stats sections">
+      <a href="#visitors">Visitors</a>
+      <a href="#writing">Writing</a>
+      <a href="#referrers">Referrers</a>
+      <a href="#ai">AI</a>
+      <a href="#feeds">RSS</a>
+      <a href="#pages">Pages</a>
+      <a href="#bots">Bots</a>
+      <a href="#map">Map</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#method">Method</a>
+    </nav>
+    <section id="visitors">
+      <h2>Unique visitors</h2>
+      <p id="ratio"></p>
+      <div id="counts"></div>
+      <p class="note"><span id="view-note"></span> I group suspicious browsers with bots in the comparison above.</p>
+      <div class="wide" id="traffic"></div>
+    </section>
+    <section id="writing">
+      <h2>Most read writing <small class="period"></small></h2>
+      <div id="recent-posts"></div>
+      <div id="all-time">
+        <h2>Most read writing <small>All time</small></h2>
+        <p class="note" id="history"></p>
+        <div id="all-posts"></div>
+      </div>
+    </section>
+    <section id="referrers">
+      <h2>Where readers come from <small class="period"></small></h2>
+      <div id="sources"></div>
+      <p class="note">Only visits with an external referrer count here. Many apps and email clients leave it out.</p>
+    </section>
+    <section id="ai">
+      <h2>What AI assistants read <small class="period"></small></h2>
+      <div id="assistants"></div>
+      <p class="note">Page fetches by assistants that identify themselves, including ChatGPT and Claude. Training and search crawlers appear under <a href="#bots">bots</a>.</p>
+    </section>
+    <section id="feeds">
+      <h2>RSS subscribers <small id="feed-date"></small></h2>
+      <div id="subscribers"></div>
+      <p class="note">An estimate for <a href="/feed.xml">my RSS feed</a>. I take the largest subscriber count each aggregator reports that day and add one for each other feed reader.</p>
+    </section>
+    <section id="pages">
+      <h2>Other pages <small class="period"></small></h2>
+      <div id="other-pages"></div>
+    </section>
+    <section id="bots">
+      <h2>Top bots <small class="period"></small></h2>
+      <div id="crawlers"></div>
+      <p class="note">Each share is a fraction of all bot requests, including requests for files and missing pages. Suspicious browsers are excluded here.</p>
+    </section>
+    <section id="map">
+      <h2>Where readers connect <small class="period"></small></h2>
+      <figure class="wide">
+        <svg viewBox="0 0 900 400" role="img" aria-label="Cloudflare locations serving human visitors. Larger circles represent more visitors.">
+          <image href="{{ '/images/stats-map.svg' | relative_url }}" width="900" height="400"/>
+        </svg>
+        <figcaption id="place"></figcaption>
+      </figure>
+      <div id="locations"></div>
+      <p class="note">Each reader counts at the Cloudflare location that served the most pages to them that day. The dots mark nearby airports, so they only approximate where readers live.</p>
+    </section>
+    <section id="delivery">
+      <h2>How Cloudflare serves the site <small class="period"></small></h2>
+      <p>Every kind of request counts here, including traffic from bots.</p>
+      <div id="performance"></div>
+      <p class="note">Cloudflare times the first byte from when its server starts receiving the request until it starts sending the response. This includes time spent waiting for GitHub Pages.</p>
+    </section>
+  </div>
+
+  {% assign writing = site.posts | where_exp: "post", "post.hidden != true" | where_exp: "post", "post.redirect == nil" %}
+  {% assign years = writing | group_by_exp: "post", "post.date | date: '%Y'" | reverse %}
+  {% assign maximum = years | map: 'size' | sort | last %}
+  <section id="archive" hidden>
+    <h2>Writing by year</h2>
+    <p>Since {{ years.first.name }} I’ve published <a href="/blog/">{{ writing.size }} blog posts</a> here and written <a href="/reviews/">{{ site.reviews.size }} book reviews</a>.</p>
+    <figure>
+      <figcaption>Blog posts published each year</figcaption>
+      <ol>
+        {% for year in years %}
+        <li><span>{{ year.name }}</span><span style="--bar: {{ year.size | times: 100.0 | divided_by: maximum }}%">{{ year.size }}</span></li>
+        {% endfor %}
+      </ol>
+    </figure>
+  </section>
+
+  <section id="method">
+    <h2>How I count visitors</h2>
+    <p>I count a visitor once per UTC day using their IP address and browser’s user agent. Changing networks can count someone twice. Two people on the same network with identical browsers can count as one.</p>
+    <p>I count a <strong>human</strong> when a browser loads between 1 and 50 pages, requests an asset like a stylesheet or image, and uses HTTP/2 or newer. That misses some returning readers whose browsers already have everything cached.</p>
+    <p><strong>Suspicious browsers</strong> look like browsers but miss one of those checks. <strong>Feed readers</strong> identify themselves as RSS clients. <strong>Bots</strong> include crawlers, scripts and other clients that don’t look like browsers.</p>
+    <p>I rank posts, book reviews, other pages and referrers by human visitors, adding up daily counts. Each successful page request counts as a view. Only aggregate counts go into the <a id="data-link" href="https://github.com/thundergolfer/thundergolfer.github.io/tree/stats-data">public data</a>.</p>
+    <p>Inspired by <a href="https://brandur.org/stats">Brandur’s stats page</a>. Here’s <a href="https://github.com/thundergolfer/thundergolfer.github.io/tree/main/tools/stats">the code</a>.</p>
+    <a href="#top">Back to top ↑</a>
+  </section>
+</div>
+<script type="application/json" id="edges">{{ site.data.stats_edges | jsonify }}</script>
+<script type="module" src="{{ '/js/stats.js' | relative_url }}"></script>

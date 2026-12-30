@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /stats/catalog.json
+sitemap: false
+---
+{
+  "/": {"title": "Home"},
+  "/blog/": {"title": "Blog"}
+  {%- assign entries = site.posts | concat: site.reviews | concat: site.portfolio | concat: site.pages -%}
+  {%- for entry in entries -%}
+    {%- if entry.hidden or entry.redirect or entry.url == "/" or entry.url == "/blog/" -%}{%- continue -%}{%- endif -%}
+    {%- unless entry.layout or entry.url contains "/blog/" -%}{%- continue -%}{%- endunless -%}
+    {%- if entry.url == "/404.html" -%}{%- continue -%}{%- endif -%}
+    ,{{ entry.url | replace: '?', '%3F' | jsonify }}: {
+      "title": {{ entry.title | default: entry.url | strip_html | strip | jsonify }}
+      {%- if entry.collection == "posts" or entry.collection == "reviews" -%}
+        ,"published": "{{ entry.date | date: '%Y-%m-%d' }}"
+      {%- endif -%}
+    }
+  {%- endfor %}
+}
