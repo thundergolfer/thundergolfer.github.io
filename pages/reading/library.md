@@ -12,7 +12,7 @@ update_date: 2026-05-02
 
 Selected books that I've read for enjoyment or learning. I also wrote [a post]({{ site.baseurl }}/read) about how I read.
 
-To see things I haven't yet read browse the [/anti-library]({{ site.baseurl }}/anti-library). All my (crappy) book reviews are at [/reviews]({{ site.baseurl }}/reviews).
+To see things I haven't yet read browse the [/anti-library]({{ site.baseurl }}/anti-library/). All my (crappy) book reviews are at [/reviews]({{ site.baseurl }}/reviews/).
 
 <div id="book-sort">
   <button id="sort-rating" aria-pressed="false">Sort by <strong>Rating</strong></button>

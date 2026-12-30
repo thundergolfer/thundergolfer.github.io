@@ -25,13 +25,19 @@
     {% if page.collection == "portfolio" or page.tags contains "portfolio" %}
     <link rel="stylesheet" href="{{ '/css/portfolio.css' | relative_url }}">
     {% endif %}
+    {% if page.tags contains "home" %}
+    <style>{{ "@import 'theme';" | scssify }}</style>
+    {% else %}
     <link rel="stylesheet" href="{{ '/css/junior.css' | relative_url }}">
+    {% endif %}
     {% if page.tags contains "projects" %}
     <link rel="stylesheet" href="{{ '/css/projects.css' | relative_url }}">
     {% endif %}
 
     <link rel="preload" href="{{ "/css/fonts/cabin-normal-latin.woff2" | prepend: site.baseurl }}" as="font" type="font/woff2" crossorigin>
+    {% if content contains '<code' or content contains '<pre' or content contains '<samp' or content contains 'post-meta-popular-tag' %}
     <link rel="preload" href="{{ "/css/fonts/source-code-pro-normal-latin.woff2" | prepend: site.baseurl }}" as="font" type="font/woff2" crossorigin>
+    {% endif %}
 
     <!-- Open Graph -->
     <!-- From: https://github.com/mmistakes/hpstr-jekyll-theme/blob/master/_includes/head.html -->

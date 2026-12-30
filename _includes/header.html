@@ -2,9 +2,9 @@
   <nav>
     <ul id="main-menu">
       <li><a {% if page.url == '/' %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Home</a></li>
-      <li><a {% if page.url == '/blog/' %}aria-current="page"{% endif %} href="{{ '/blog' | relative_url }}">Blog</a></li>
-      <li><a {% if page.url == '/about/' %}aria-current="page"{% endif %} href="{{ '/about' | relative_url }}">About</a></li>
-      <li><a {% if page.url == '/library/' %}aria-current="page"{% endif %} href="{{ '/library' | relative_url }}">Library</a></li>
+      <li><a {% if page.url == '/blog/' %}aria-current="page"{% endif %} href="{{ '/blog/' | relative_url }}">Blog</a></li>
+      <li><a {% if page.url == '/about/' %}aria-current="page"{% endif %} href="{{ '/about/' | relative_url }}">About</a></li>
+      <li><a {% if page.url == '/library/' %}aria-current="page"{% endif %} href="{{ '/library/' | relative_url }}">Library</a></li>
     </ul>
   </nav>
 </header>

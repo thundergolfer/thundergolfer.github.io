@@ -165,9 +165,9 @@ In August 2025 Modal announced its $1.1B Series B, and by year end we'd hit 70+ 
 <div class="modal-images-container">
   <div class="modal-images">
     <div class="highlight-face">
-      <img src="/images/portugal-offsite.jpeg" alt="Portugal Offsite" style="border-radius: 0.4em;">
+      <img loading="lazy" src="/images/portugal-offsite.jpeg" alt="Portugal Offsite" style="border-radius: 0.4em;">
     </div>
-    <img src="/images/about/modal-office-view.jpeg" alt="Modal Office View" style="border-radius: 0.4em;">
+    <img loading="lazy" src="/images/about/modal-office-view.jpeg" alt="Modal Office View" style="border-radius: 0.4em;">
   </div>
   <div class="modal-captions">
     <figcaption style="color: #777;">The team is bigger than this now, but in that photo my eyes are closed!</figcaption>
@@ -183,7 +183,7 @@ to around #5. Alas.
 ### Where
 
 <figure style="margin: 0; margin-bottom: 1em;">
-  <img src="/images/about/fort-greene.avif" alt="Fort Greene Park, Brooklyn" style="border-radius: 0.4em;">
+  <img loading="lazy" width="1280" height="718" src="/images/about/fort-greene.avif" alt="Fort Greene Park, Brooklyn" style="height: auto; border-radius: 0.4em;">
 </figure>
 
 Today, I live in NYC. When I'm not working, you can find me walking a new part of the five boroughs, or stopped in a park to read. There's a lot to love in this vast, grubby city, and I hope to see all of it by foot.
@@ -206,7 +206,7 @@ Previous to Canva I worked at [Zendesk](https://www.zendesk.com/) on their [Answ
 A litore ad astra.
 
 <figure style="margin: 0; margin-bottom: 1em;">
-  <img src="/images/about/proposal.jpg" alt="Proposal"
+  <img loading="lazy" src="/images/about/proposal.jpg" alt="Proposal"
        style="border-radius: 0.4em; object-fit: cover; object-position: bottom; width: 100%; height: 600px;">
 </figure>
 
