@@ -1,9 +1,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preload" href="{{ '/css/fonts/cabin-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/css/fonts/cabin-normal-basic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     {% if page.tags contains "home" %}
-    <link rel="preload" href="{{ '/css/fonts/cabin-italic-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/css/fonts/cabin-italic-basic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     {% endif %}
     {% if content contains '<code' or content contains '<pre' or content contains '<samp' or content contains 'post-meta-popular-tag' %}
     <link rel="preload" href="{{ '/css/fonts/source-code-pro-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

@@ -14,9 +14,26 @@ bundle exec jekyll serve
 
 The local build uses Jekyll 3.10 with GitHub Flavored Markdown, pagination and sitemap generation. The theme and browser scripts need no separate build step.
 
+### Web fonts
+
 Cloudflare gives WOFF2 files under `/css/fonts/` a one-year browser cache lifetime.
 When changing a font, give it a new filename and update both the `@font-face`
 URL in `_sass/_fonts.scss` and any matching preload in `_includes/head.html`.
+
+The homepage uses the Basic Latin and punctuation subset of [Cabin](css/fonts/Cabin-OFL.txt).
+Other characters load on demand. Both upright and italic fonts retain variable weights.
+To reproduce the checked-in subsets from the original Latin files with FontTools 4.69.1
+and Brotli 1.2.1, run this from the repository root.
+
+```bash
+for style in normal italic; do
+  base="css/fonts/cabin-$style"
+  pyftsubset "$base-latin.woff2" --flavor=woff2 --layout-features='*' --no-recalc-timestamp \
+    --unicodes='U+0020-007E,U+2000-206F' --output-file="$base-basic.woff2"
+  pyftsubset "$base-latin.woff2" --flavor=woff2 --layout-features='*' --no-recalc-timestamp \
+    --unicodes='U+0000-001F,U+007F-1FFF,U+2070-FFFF' --output-file="$base-supplement.woff2"
+done
+```
 
 ### Library/Anti-Library
 

@@ -101,7 +101,12 @@
 <div id="punch-tape-container" aria-hidden="true" style="height: 150px; margin-top: 30px; pointer-events: none;"></div>
 <script type="module">
   const tape = document.getElementById('punch-tape-container');
-  function drawTape() {
+  let columns = 0;
+  new ResizeObserver(([entry]) => {
+    const count = Math.ceil(entry.contentRect.width / 30);
+    if (count === columns) return;
+    columns = count;
+
     /* Keep the punched pattern stable across reloads and resizes. */
     let seed = 42;
     function random() {
@@ -109,11 +114,11 @@
       return seed / 4294967296;
     }
 
-    const width = tape.clientWidth;
-    let svg = `<svg width="100%" height="150" xmlns="http://www.w3.org/2000/svg">`;
+    let svg = '<svg width="100%" height="150" stroke="black" stroke-linecap="round" opacity="0.3">';
     for (let row = 0; row < 10; row++) {
+      let holes = '';
       const dropout = row === 0 ? 0.4 : row === 4 ? 0.9 : 0.6;
-      for (let col = 0; col * 30 < width; col++) {
+      for (let col = 0; col < columns; col++) {
         if (row === 6 || row === 7) {
           const block = random() > 0.5 ? 4 : 10;
           const gap = Math.floor(random() * 3) + 2;
@@ -121,17 +126,12 @@
         } else if (row !== 3 && random() <= dropout) {
           continue;
         }
-        svg += `<circle cx="${col * 30 + 15}" cy="${row * 15 + 7.5}" r="${row === 3 ? 4.2 : 6}" opacity="0.3"/>`;
+        // A zero-length stroke with round caps draws a dot. Use one path per row.
+        holes += `M${col * 30 + 15} ${row * 15 + 7.5}h0`;
       }
+      svg += `<path d="${holes}" stroke-width="${row === 3 ? 8.4 : 12}"/>`;
     }
     tape.innerHTML = svg + '</svg>';
-  }
-
-  drawTape();
-  let timer;
-  window.addEventListener('resize', () => {
-    clearTimeout(timer);
-    timer = setTimeout(drawTape, 250);
-  });
+  }).observe(tape);
 </script>
 {% endif %}
