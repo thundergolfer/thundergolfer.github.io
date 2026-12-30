@@ -14,6 +14,18 @@ bundle exec jekyll serve
 
 The local build uses Jekyll 3.10 with GitHub Flavored Markdown, pagination and sitemap generation. The theme and browser scripts need no separate build step.
 
+### Site images
+
+Commit optimized images directly under `images/` and link to the final filenames.
+Compare encoded sizes at the same dimensions before replacing an existing file.
+Use lossless WebP for diagrams and text when it saves space.
+
+Cloudflare's `thundergolfer_webp` Bulk Redirect List preserves the 703 legacy
+image URLs from the WebP migration. Each entry redirects one old URL to the
+same path with a `.webp` extension and preserves the query string. Avoid reusing
+those old paths. Publish and verify new images before adding redirects and
+removing the originals.
+
 ### Web fonts
 
 Cloudflare gives WOFF2 files under `/css/fonts/` a one-year browser cache lifetime.
