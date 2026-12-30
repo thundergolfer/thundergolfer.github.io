@@ -113,4 +113,4 @@ summary: "Who reads thundergolfer.com, what they read, and how Cloudflare serves
   </section>
 </div>
 <script type="application/json" id="edges">{{ site.data.stats_edges | jsonify }}</script>
-<script type="module" src="{{ '/js/stats.js' | relative_url }}"></script>
+<script type="module" src="{{ '/js/stats.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

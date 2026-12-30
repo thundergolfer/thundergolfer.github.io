@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="{{ '/css/junior.css' | relative_url }}">
     {% endif %}
     {% if page.url == "/stats/" %}
-    <link rel="stylesheet" href="{{ '/css/stats.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/css/stats.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% endif %}
     {% if page.tags contains "projects" %}
     <link rel="stylesheet" href="{{ '/css/projects.css' | relative_url }}">
