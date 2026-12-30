@@ -222,8 +222,9 @@ A litore ad astra.
 <div id="recent-finished-books"></div>
 <template id="book-template">
   <a target="_blank" rel="noopener noreferrer" class="book-item">
-    <div class="cover-container"><img class="grow-me" loading="lazy" alt=""></div>
-    <div class="book-info"><h4></h4><p></p></div>
+    <img loading="lazy" alt="">
+    <h4></h4>
+    <p></p>
   </a>
 </template>
 </section>
@@ -296,40 +297,40 @@ A litore ad astra.
 }
 
 #recent-finished-books {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: center;
-}
-
-#recent-finished-books a {
-    color: #111;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
 }
 
 .book-item {
-    margin-left: 0.4em;
-    margin-right: 0.4em;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 180px);
+  overflow-wrap: anywhere;
+  color: #111;
 }
 
-.book-item div {
-    width: 200px;
-}
-
-.book-info h4 {
-    color: #222;
-}
-
-.book-info p {
-    color: #555;
-}
-
-.grow-me {
+.book-item img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
   border-radius: 4px;
-  transition: all .2s ease-in-out;
+  transition: transform .2s ease-in-out;
 }
 
-.grow-me:hover {
+.book-item img:hover {
   transform: scale(1.02);
+}
+
+.book-item h4 {
+  margin-top: .8em;
+  text-wrap: balance;
+  color: #222;
+}
+
+.book-item p {
+  margin-top: auto;
+  color: #555;
 }
 
 #top-spotify-tracks {
@@ -354,33 +355,16 @@ A litore ad astra.
     color: #555;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 700px) {
   #recent-finished-books {
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    gap: 1rem;
+    text-align: center;
   }
+}
 
-  .book-item {
-    width: min(100%, 400px);
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .book-item div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 320px;
-  }
-
-  .cover-container img {
-    max-width: 100%;
-  }
-
+@media screen and (max-width: 900px) {
   #top-spotify-tracks {
     padding-left: 1.2em;
   }
