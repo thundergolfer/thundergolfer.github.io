@@ -1,16 +1,16 @@
 <footer>
   <div class="footer-container">
     <div class="footer-each">
-      <h5>
+      <p>
         <a href="https://maps.app.goo.gl/7brEetzGTjWf7FWE7" target="_blank" rel="noopener noreferrer">
           <span>Brooklyn</span><br><span>New York City</span><br><span>USA</span>
         </a>
-      </h5>
+      </p>
     </div>
     <div class="footer-each">
-      <h5><a href="https://www.linkedin.com/in/jonathonbelotti/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a></h5>
-      <h5><a href="https://github.com/thundergolfer" target="_blank" rel="noopener noreferrer"><span>Github</span></a></h5>
-      <h5><a href="https://twitter.com/jonobelotti_IO" target="_blank" rel="noopener noreferrer"><span>Twitter</span></a></h5>
+      <p><a href="https://www.linkedin.com/in/jonathonbelotti/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a></p>
+      <p><a href="https://github.com/thundergolfer" target="_blank" rel="noopener noreferrer"><span>Github</span></a></p>
+      <p><a href="https://twitter.com/jonobelotti_IO" target="_blank" rel="noopener noreferrer"><span>Twitter</span></a></p>
     </div>
   </div>
 </footer>
@@ -19,6 +19,7 @@
   {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 </script>
 
+{% unless page.tags contains 'home' %}
 <script>
   for (const heading of document.querySelectorAll('article :is(h2, h3, h4, h5, h6)')) {
     if (heading.closest('a') || !heading.textContent.trim()) continue;
@@ -36,6 +37,7 @@
     heading.prepend(link);
   }
 </script>
+{% endunless %}
 
 {% if page.side_footnotes %}
 <script type="module">
@@ -107,8 +109,8 @@
       return seed / 4294967296;
     }
 
-    const width = window.innerWidth;
-    let svg = `<svg width="${width}" height="150" xmlns="http://www.w3.org/2000/svg">`;
+    const width = tape.clientWidth;
+    let svg = `<svg width="100%" height="150" xmlns="http://www.w3.org/2000/svg">`;
     for (let row = 0; row < 10; row++) {
       const dropout = row === 0 ? 0.4 : row === 4 ? 0.9 : 0.6;
       for (let col = 0; col * 30 < width; col++) {

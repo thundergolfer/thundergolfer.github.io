@@ -7,15 +7,11 @@
 * @license MIT
 */
 
+// The homepage inlines this shared subset. Other pages load css/junior.scss.
 @import 'variables';
 @import 'fonts';
 @import 'base';
 @import 'links';
-@import 'code';
-@import 'forms';
 @import 'typography';
-@import 'tables';
 @import 'footer';
-@import 'posts';
-@import 'pagination';
 @import 'navigation';

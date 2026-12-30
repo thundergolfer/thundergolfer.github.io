@@ -5,9 +5,9 @@ tags: home
 
 # Hi there, <br/> I'm Jonathon Belotti.
 
-### I'm a software engineer with a focus on data & platform engineering.
+## I'm a software engineer with a focus on data & platform engineering.
 
-### Currently, I help build [Modal](https://modal.com/), a dream cloud platform for data & ML engineers.
+## Currently, I help build [Modal](https://modal.com/), a dream cloud platform for data & ML engineers.
 
 <br>
 

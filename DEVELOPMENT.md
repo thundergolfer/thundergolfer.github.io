@@ -14,6 +14,10 @@ bundle exec jekyll serve
 
 The local build uses Jekyll 3.10 with GitHub Flavored Markdown, pagination and sitemap generation. The theme and browser scripts need no separate build step.
 
+Cloudflare gives WOFF2 files under `/css/fonts/` a one-year browser cache lifetime.
+When changing a font, give it a new filename and update both the `@font-face`
+URL in `_sass/_fonts.scss` and any matching preload in `_includes/head.html`.
+
 ### Library/Anti-Library
 
 Both book scripts use only the Python 3 standard library.

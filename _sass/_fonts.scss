@@ -10,6 +10,17 @@
 // Cabin is a variable font (weights 400..700). We keep only the latin and
 // latin-ext subsets, which cover this English-language site.
 
+// Match Cabin's text width and baseline during the web font swap. Cabin's
+// ascent/descent are 96.5%/25% of the em, adjusted for the fallback scale.
+@font-face {
+  font-family: 'Cabin Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 94%;
+  ascent-override: 102.66%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}
+
 /* Cabin: latin */
 @font-face {
   font-family: 'Cabin';

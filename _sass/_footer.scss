@@ -19,6 +19,11 @@ footer {
   width: 19em;
 }
 
+.footer-each p {
+  margin: 1em 0 .5em;
+  font: .975rem/1.25 var(--font-new-york);
+}
+
 .footer-each a {
   text-decoration: none;
   color: #000;
@@ -28,7 +33,7 @@ footer {
 .footer-each span { position: relative; }
 
 @media screen and (max-width: 1000px) {
-  footer h5 { font-size: 1.8em; }
+  .footer-each p { font-size: 1.8em; }
 }
 
 .circle-button {

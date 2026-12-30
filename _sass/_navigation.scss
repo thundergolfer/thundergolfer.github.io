@@ -1,3 +1,21 @@
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  margin-bottom: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 1;
+  padding: .5rem 1rem;
+  background: $background;
+}
+
 .site-header { margin-top: 1rem; }
 
 #main-menu {

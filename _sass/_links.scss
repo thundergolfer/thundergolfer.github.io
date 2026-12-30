@@ -1,7 +1,7 @@
 a {
-  color: $blue;
+  color: $dark-blue;
   text-decoration: underline;
-  text-decoration-color: $lighter-gray;
+  text-decoration-color: rgba($dark-blue, .65);
   text-underline-offset: 5px; // Adding vertical gap between the text and the underline
   transition: text-decoration-color 0.3s ease, text-underline-offset 0.3s ease, text-decoration-thickness 0.3s ease;
 }
@@ -10,11 +10,16 @@ a:hover,
 a:focus,
 a:active {
   border: 0;
-  color: $dark-blue;
+  color: darken($dark-blue, 8%);
   text-decoration: underline;
-  text-decoration-color: darken($lighter-gray, 20%);
+  text-decoration-color: currentColor;
   text-underline-offset: 7px; // Drop down the underline a bit more
   text-decoration-thickness: 2px; // Make the underline thicker
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 article :is(h2, h3, h4, h5, h6):has(> .heading-link) {

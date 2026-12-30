@@ -2,8 +2,9 @@
 <html lang="en">
 {% include head.html %}
 <body class="site{% if page.tags contains 'home' %} home{% endif %}{% if page.layout == 'post' %} post-page{% endif %}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   {% include header.html %}
-  <main class="site-wrap post">
+  <main id="main-content" class="site-wrap post" tabindex="-1">
     <div class="measure">
       {{ content }}
     </div>
