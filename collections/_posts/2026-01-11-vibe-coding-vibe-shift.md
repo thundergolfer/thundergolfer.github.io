@@ -10,7 +10,7 @@ permalink: vibe-coding-vibe-shift
 <figure style="margin: 0; margin-bottom: 1em;">
   <div style="display: flex; width: 100%; border-radius: 0.4em; overflow: hidden">
     <div style="flex: 1; overflow: hidden;">
-      <img src="images/reverse-la-taureau.jpg" alt="Le Taureau (The Bull) by Pablo Picasso — a series of eleven lithographs showing the progressive abstraction of a bull" style="width: 100%;">
+      <img src="images/reverse-la-taureau.webp" alt="Le Taureau (The Bull) by Pablo Picasso — a series of eleven lithographs showing the progressive abstraction of a bull" style="width: 100%;">
     </div>
   </div>
   <figcaption style="color: #777;">Pablo Picasso, <em>Le Taureau</em> (The Bull), 1945–1946 [Reversed]</figcaption>

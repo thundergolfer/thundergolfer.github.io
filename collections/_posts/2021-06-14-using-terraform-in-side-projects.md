@@ -6,7 +6,7 @@ summary:    A post contending that Terraform is a no-brainer addition to your si
 categories: devops side-projects software-engineering
 ---
 
-![](/images/posts/using_tf_in_side_projects/new-side-project-distracted-bf-meme.jpg)
+![](/images/posts/using_tf_in_side_projects/new-side-project-distracted-bf-meme.webp)
 
 [Terraform](https://www.terraform.io/) is an infrastructure-as-code technology providing a way to describe cloud infrastructure like AWS S3 buckets and SQS queues as code objects and manage the full lifecycle of that AWS infrastructure programmatically. It has very recently reached the 1.0 version milestone. Like `git`, learning Terraform is not easy and using Terraform is not fun, but it's so obviously better than alternatives that it has become a 'no-brainer' choice in my software engineering toolkit. I had to learn Terraform for work and use it extensively there, but I also now also put in the effort to use it from day one in any side project that runs in the cloud. 
 

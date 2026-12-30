@@ -1,0 +1,8 @@
+{%- unless cover_paths -%}
+  {%- assign cover_paths = site.static_files | map: "path" -%}
+{%- endunless -%}
+{%- assign cover_path = include.isbn | prepend: "/images/book-covers/" | append: ".webp" -%}
+{%- unless cover_paths contains cover_path -%}
+  {%- assign cover_path = cover_path | replace: ".webp", ".jpg" -%}
+{%- endunless -%}
+{{- cover_path | relative_url -}}

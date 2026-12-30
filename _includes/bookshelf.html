@@ -7,7 +7,7 @@
     {% endif %}
     <a target="_blank" rel="noopener noreferrer" href="{{ url }}" data-rating="{{ book.rating | remove: '☆' | size }}">
       <img alt=""{% if forloop.index > 3 %} loading="lazy"{% endif %}
-           src="{{ site.baseurl }}/images/book-covers/{{ book.isbn }}.jpg" data-isbn="{{ book.isbn }}">
+           src="{% include book_cover_url.html isbn=book.isbn %}" data-isbn="{{ book.isbn }}">
       <h4>{{ book.title | escape }}</h4>
       <h6>{{ book.author | escape }}</h6>
       {% if include.read %}<h6>{{ book.rating }}</h6>{% endif %}
@@ -16,7 +16,7 @@
 </section>
 
 <script type="module">
-  const placeholder = "{{ '/images/placeholder-book-cover.png' | relative_url }}";
+  const placeholder = "{{ '/images/placeholder-book-cover.webp' | relative_url }}";
   for (const cover of document.querySelectorAll('#library-section img')) {
     function showPlaceholder() {
       cover.onerror = cover.onload = null;

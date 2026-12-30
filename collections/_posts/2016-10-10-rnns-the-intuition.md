@@ -14,14 +14,14 @@ You absolutely couldn't, you require your thoughts (which is information) to per
 
 Recurrent Neural Networks (partially) solve this issue. The *RNNs* have 'loops' in them, which 'pass back' information allowing it to be used in future calculation. Wa-hey, we have memory.
 
-![recurrent neural network overview](/images/rnn_short/rnn_overview.jpg)
+![recurrent neural network overview](/images/rnn_short/rnn_overview.webp)
 
 The above diagram is expresses simply that part of an RNN will look at some input ***x<sub>t</sub>*** and will in the process of processing that input (of ***t*** dimension/elements) will pass computation results around in the network before spitting out a result.
 
 How does this looping work? If can imagine that each part of the input is a *step*, then the same RNN is 'copied' ***t*** number of times, with each successive step passing a 'message' to the its successor. Here's the network unrolled.
 
-![unrolled start](/images/rnn_short/unrolled_start.jpg)
-![unrolled RNN](/images/rnn_short/unrolled.jpg)
+![unrolled start](/images/rnn_short/unrolled_start.webp)
+![unrolled RNN](/images/rnn_short/unrolled.webp)
 
 By unrolling we mean that we visualise each *step* of the network's computing the ***t*** length input. For example, if we are running a sentiment analysis on a sentence of 9 words, the network unrolls to a 9 layer neural network. In this diagram, we can see that:
 
@@ -32,6 +32,6 @@ By unrolling we mean that we visualise each *step* of the network's computing th
 
 The final sketch is a diagram showing another way of visualising the RNN, as a 'projection' rather than an unrolling. This diagram also shows two hidden neurons rather than one.
 
-![projection unroll](/images/rnn_short/projection_unroll.jpg)
+![projection unroll](/images/rnn_short/projection_unroll.webp)
 
 \* Drawings sketched by myself.

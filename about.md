@@ -12,13 +12,13 @@ I was born and raised in the southeast suburbs of Victoria, Australia — a plac
 <div class="hero-images-container">
   <div class="hero-images">
     <div>
-      <img src="/images/about/brighton-beach-melbourne.png" alt="Brighton Beach, Melbourne" style="border-radius: 0.4em;">
+      <img src="/images/about/brighton-beach-melbourne.webp" alt="Brighton Beach, Melbourne" style="border-radius: 0.4em;">
       <div style="color: #777; font-size: 0.96em; padding-top: 0.4em; text-align: center;">
         Brighton Beach, Melbourne &mdash; famous for its colorful beach boxes.
       </div>
     </div>
     <div>
-      <img src="/images/about/bentleigh-birds-eye-view.jpg" alt="Bentleigh Bird's Eye View" style="border-radius: 0.4em;">
+      <img src="/images/about/bentleigh-birds-eye-view.webp" alt="Bentleigh Bird's Eye View" style="border-radius: 0.4em;">
       <div style="color: #777; font-size: 0.96em; padding-top: 0.4em; text-align: center;">
         A bird’s-eye view of Bentleigh, the suburb where I grew up in Victoria, Australia.
       </div>
@@ -165,9 +165,9 @@ In August 2025 Modal announced its $1.1B Series B, and by year end we'd hit 70+ 
 <div class="modal-images-container">
   <div class="modal-images">
     <div class="highlight-face">
-      <img loading="lazy" src="/images/portugal-offsite.jpeg" alt="Portugal Offsite" style="border-radius: 0.4em;">
+      <img loading="lazy" src="/images/portugal-offsite.webp" alt="Portugal Offsite" style="border-radius: 0.4em;">
     </div>
-    <img loading="lazy" src="/images/about/modal-office-view.jpeg" alt="Modal Office View" style="border-radius: 0.4em;">
+    <img loading="lazy" src="/images/about/modal-office-view.webp" alt="Modal Office View" style="border-radius: 0.4em;">
   </div>
   <div class="modal-captions">
     <figcaption style="color: #777;">The team is bigger than this now, but in that photo my eyes are closed!</figcaption>
@@ -206,7 +206,7 @@ Previous to Canva I worked at [Zendesk](https://www.zendesk.com/) on their [Answ
 A litore ad astra.
 
 <figure style="margin: 0; margin-bottom: 1em;">
-  <img loading="lazy" src="/images/about/proposal.jpg" alt="Proposal"
+  <img loading="lazy" src="/images/about/proposal.webp" alt="Proposal"
        style="border-radius: 0.4em; object-fit: cover; object-position: bottom; width: 100%; height: 600px;">
 </figure>
 

@@ -37,7 +37,7 @@ done
 
 ### Library/Anti-Library
 
-Both book scripts use only the Python 3 standard library.
+Both scripts use the Python 3 standard library. The cover downloader also uses [cwebp](https://developers.google.com/speed/webp/download) when available. On macOS you can install it with `brew install webp`.
 
 #### Updating Book Data
 
@@ -55,26 +55,13 @@ This script reads from `_data/goodreads_library_export.csv` and generates the li
 
 #### Book Covers
 
-Book covers are pre-downloaded from OpenLibrary and stored locally in `/images/book-covers/` for faster loading and better CDN caching via Cloudflare.
-
-**After updating library/antilibrary data**, download new book covers:
+After refreshing the reading lists, fetch missing covers and commit the new files under `images/book-covers/`.
 
 ```bash
 python3 tools/download_book_covers.py
 ```
 
-This script:
-- Reads ISBNs from `_data/library.yaml` and `_data/antilibrary.yaml`
-- Downloads covers from OpenLibrary API to `/images/book-covers/{isbn}.jpg`
-- Skips covers that already exist locally
-- Reports success/failure statistics
-
-**Fallback mechanism:**
-1. Pages try to load local cover: `/images/book-covers/{isbn}.jpg`
-2. If local cover fails, falls back to OpenLibrary: `https://covers.openlibrary.org/b/ISBN/{isbn}-L.jpg?default=false`
-3. If OpenLibrary fails, JavaScript replaces with placeholder: `/images/placeholder-book-cover.png`
-
-**Note:** Commit the downloaded covers to git so they're served via the CDN.
+The downloader skips ISBNs with a cached WebP or JPEG. It saves new covers as WebP when the encoder is available and the result is smaller, otherwise it keeps the JPEG. The bookshelf and annual reading posts resolve the filenames at build time via `_includes/book_cover_url.html`. If a local image fails to load, the bookshelf tries Open Library and then `/images/placeholder-book-cover.webp`.
 
 ### Site stats
 

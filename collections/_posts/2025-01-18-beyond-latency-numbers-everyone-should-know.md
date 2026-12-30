@@ -9,7 +9,7 @@ permalink: latency-numbers
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/Machine-Concrete-Ganson960x453_0.jpg" 
+    src="/images/Machine-Concrete-Ganson960x453_0.webp"
     alt="Arthur Ganson’s Machine with Concrete. An artistic representation of the modern server and its software stack." 
     style="border-radius: 0.4em;"
   >
@@ -50,7 +50,7 @@ With [Anki](https://apps.ankiweb.net/) spaced repetition you can nail these down
 
 Whenever people share a version of Norvig’s original latency numbers I think they should really just share this Github repo: [https://github.com/sirupsen/napkin-math](https://github.com/sirupsen/napkin-math).
 
-![Screenshot of the sirupsen/napkin-math repo](/images/napkin-math-repo-screenshot.png)
+![Screenshot of the sirupsen/napkin-math repo](/images/napkin-math-repo-screenshot.webp)
 
 It’s by [Simon Eskilden](https://www.linkedin.com/in/sirupsen/), a gun former Principal eng at Shopify who now writes and sells a vector database. Unlike the original latency numbers list, this repository has a number of valuable features.
 

@@ -33,7 +33,7 @@ The prompt understanding and answer quality is not actually the biggest reason I
 
 Coding interviews are place where a programmer is highly motivated to get shit done. At work we ban the use of ChatGPT in interviews for obvious reasons, but I wince when candidates return again and again to the [#1 ranked page on Google for Python decorators](https://realpython.com/primer-on-python-decorators/).
 
-![A screenshot of the number one ranked page on Google for the query 'python decorators'](/images/the_wonderful_llms/py_decorators_tute.png)
+![A screenshot of the number one ranked page on Google for the query 'python decorators'](/images/the_wonderful_llms/py_decorators_tute.webp)
 
 The #1 ranked page for “python decorator” is a bloated mess full of ads, cross-promotion, and waffling.
 

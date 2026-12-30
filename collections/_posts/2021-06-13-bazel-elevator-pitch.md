@@ -12,7 +12,7 @@ It's tucked away in a Scale By The Bay talk about reproducible machine learning 
 ### The Pitch
 
 <div style="display: flex; justify-content: center">
-    <img style="align: center" src="/images/posts/bazel_elevator_pitch/oscar-boykin.png">
+    <img style="align: center" src="/images/posts/bazel_elevator_pitch/oscar-boykin.webp">
 </div>
 
 <blockquote>

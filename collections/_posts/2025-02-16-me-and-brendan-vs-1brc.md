@@ -7,7 +7,7 @@ summary: Is one book and a can-do attitude all you need to write fast code?
 permalink: /blog/1brc
 ---
 
-![Black and White Minimalist Paper Mockup Facebook Post.png](/images/me-and-brendan-hero.png)
+![Black and White Minimalist Paper Mockup Facebook Post.png](/images/me-and-brendan-hero.webp)
 
 I just got through a front-to-back read of Brendan’s Gregg’s tome, *Systems Performance*. The book is great, packed with valuable information that I feared would slip away without exercise. I’m a decidedly mid performance engineer, but I’m keen to get better with reading and exercises.
 

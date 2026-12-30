@@ -6,7 +6,7 @@ summary:    I made Bloomberg Beta's cool infographic more useful.
 categories: machine-learning
 ---
 
-![state of machine learning 3.0](https://www.oreilly.com/content/wp-content/uploads/sites/2/2019/06/V-3-MI-Landscape-3.81-1400px-3b7a8a307b1c6a3d2c20c22613e4438f.jpg)
+![state of machine learning 3.0](/images/machine-learning-landscape.webp)
 
 ### From Image To List
 

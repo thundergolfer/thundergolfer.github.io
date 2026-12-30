@@ -18,7 +18,7 @@ side_footnotes: true
     <div class="abilene-hero__beautiful" aria-hidden="true">
       <img
         class="abilene-hero__image"
-        src="/images/abilene-beautiful.jpeg"
+        src="/images/abilene-beautiful.webp"
         alt=""
       />
     </div>
@@ -132,14 +132,14 @@ datacenter cost sheet looks like this.
 ## Beautiful Stargate Abilene
 
 <figure class="post-image" style="max-width: 750px; margin-left: auto; margin-right: auto;">
-  <img src="/images/abilene-beautiful-2.jpeg" alt="Artist's impression of its home in Abeline." style="width: 100%; height: auto; display: block;" />
+  <img src="/images/abilene-beautiful-2.webp" alt="Artist's impression of its home in Abeline." style="width: 100%; height: auto; display: block;" />
   <figcaption>Artist's impression of its home in Abeline.</figcaption>
 </figure>
 
 <figure class="post-image" style="margin: 2rem 0;">
   <div style="display: flex; gap: 1rem;">
-    <img src="/images/monumental-1.jpeg" alt="Monumental architecture concept for a data center." style="flex: 1 1 0; width: 0; min-width: 0; object-fit: cover;" />
-    <img src="/images/monumental-2.jpeg" alt="Monumental architecture concept for a data center." style="flex: 1 1 0; width: 0; min-width: 0; object-fit: cover;" />
+    <img src="/images/monumental-1.webp" alt="Monumental architecture concept for a data center." style="flex: 1 1 0; width: 0; min-width: 0; object-fit: cover;" />
+    <img src="/images/monumental-2.webp" alt="Monumental architecture concept for a data center." style="flex: 1 1 0; width: 0; min-width: 0; object-fit: cover;" />
     <img src="/images/monumental-3.webp" alt="Monumental architecture concept for a data center." style="flex: 1 1 0; width: 0; min-width: 0; object-fit: cover;" />
   </div>
   <figcaption>Some work done by Monumental Labs of NYC</figcaption>
@@ -192,7 +192,7 @@ They might actually put a country full of Einsteins in a datacenter that looks l
 but we at least put him in a building worthy of his work and caring for the people that walked by its walls.
 
 <figure class="post-image">
-  <img src="/images/prussian-academy-of-sciences.jpg" alt="Prussian Academy of Sciences building." />
+  <img src="/images/prussian-academy-of-sciences.webp" alt="Prussian Academy of Sciences building." />
   <figcaption>
     The Prussian Academy of Sciences, where Einstein moved to work after his annus mirabilis.
   </figcaption>

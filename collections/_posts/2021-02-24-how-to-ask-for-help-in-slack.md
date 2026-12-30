@@ -47,7 +47,7 @@ This is a really simple one, and this step should be burned in to your mind as a
 - **Confluence:** the search is garbage, but it's still worth a try for internal stuff.
 - **Engineering Handbook:** At Canva we're building an 'Engineering Handbook' for high-quality and long-lived technical content and more and more questions are becoming answerable by reference to the right handbook document instead of Confluence.
 
-![](/images/how_to_ask_for_help_in_slack/02.png)
+![](/images/how_to_ask_for_help_in_slack/02.webp)
 
 ### **3. I have noted in my message what I've tried.** ✔️
 
@@ -151,7 +151,7 @@ Taking a screenshot is quick, a fraction quicker than copying and formatting tex
 
 An example of what *not* to do 👇
 
-![](/images/how_to_ask_for_help_in_slack/07.png)
+![](/images/how_to_ask_for_help_in_slack/07.webp)
 
 
 ### **8. I have not used obscure acronyms or abbreviations. ✔️** 
@@ -170,19 +170,19 @@ Markdown formatting, a very minimal markup standard which Slack and Github close
 
 Logs without formatting are a particularly bad case. Consider these unformatted logs:
 
-![](/images/how_to_ask_for_help_in_slack/09a.png)
+![](/images/how_to_ask_for_help_in_slack/09a.webp)
 
 This example is better than others I've seen, as it contains no stack-traces which tend to look unreadable in horizontally-compressed plaintext, but we can see that Slack has interpreted parts of the logs *as emojis*. That clearly won't do.
 
 Besides code, good use of **bold**, *italics,* and hyperlinking is always appreciated. Like this message:
 
-![](/images/how_to_ask_for_help_in_slack/09b.png)
+![](/images/how_to_ask_for_help_in_slack/09b.webp)
 
 ### **10. I have not just said "hi" and waited for a reply. ✔️** 
 
 Give all the necessary context up-front, so your question or problem can be immediately actioned *asynchronously* by the receivers. We don't want this:
 
-![](/images/how_to_ask_for_help_in_slack/10.png)
+![](/images/how_to_ask_for_help_in_slack/10.webp)
 
 
 There is a neat website dedicated to this problem: [https://nohello.net/](https://nohello.net/). 
@@ -193,6 +193,6 @@ Do all 10 things and people will love to interact with you on Slack, Github, or 
 
 Oh, and **bonus item**. If you solve your problem some time after you posted the original question or issue, go back and post the answer.
 
-![](/images/how_to_ask_for_help_in_slack/bonus.png)
+![](/images/how_to_ask_for_help_in_slack/bonus.webp)
 
 ---

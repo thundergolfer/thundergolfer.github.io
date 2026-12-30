@@ -9,7 +9,7 @@ permalink: /blog/nvidia-gpu-memory-capacity
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/h100-og.jpg" 
+    src="/images/h100-og.webp"
     alt="An image of an NVIDIA H100 GPU." 
     style="border-radius: 0.4em;"
   >
@@ -198,7 +198,7 @@ The terminal logging below was from a GCP run, so we expected to allocate `85.52
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/h100-capacity-probe-screenshot.png" 
+    src="/images/h100-capacity-probe-screenshot.webp"
     alt="Screenshot of my terminal showing the logs from an interactive `modal run` of the above Modal script." 
     style="border-radius: 0.4em;"
   >
@@ -225,7 +225,7 @@ Now the question becomes: why does NVIDIA overdeliver on memory, and especially 
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/SK-hynix-HBM3_1.jpg" 
+    src="/images/SK-hynix-HBM3_1.webp"
     alt="An image of an NVIDIA H100 GPU." 
     style="border-radius: 0.4em;"
   >

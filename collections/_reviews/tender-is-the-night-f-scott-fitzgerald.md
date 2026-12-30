@@ -8,7 +8,7 @@ tags: review
 _The Great Gatsby_ (written earlier in 1925) is probably my favourite fiction novel. The only good piece of art I own depicts the Penguin Books cover of the novel.
 So I had high hopes for this last novel by F. Scott Fitzgerald, _Tender Is The Night_.
 
-![Picture of my Great Gatsby art](/images/read/reviews/great_gatsby_art.png)  
+![Picture of my Great Gatsby art](/images/read/reviews/great_gatsby_art.webp)
 
 I thought it was great, but I did not love it. It's maybe twice the length of _The Great Gatsby_, and the middle of the novel
 sagged a little for me, and I did not come enjoy following the story of Dick Diver as much as that of Jay Gatsby.

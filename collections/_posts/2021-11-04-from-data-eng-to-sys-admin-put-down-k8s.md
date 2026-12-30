@@ -15,7 +15,7 @@ As a graduate engineer I was kind of delighted to onboard into a data team setti
 
 ### And then there's the K8s ecosystem...
 
-![](/images/from_dataeng_to_sysadmin_k8s/rust-k8s-ecosystem.png)
+![](/images/from_dataeng_to_sysadmin_k8s/rust-k8s-ecosystem.webp)
 
 My god, the ecosystem. It is in conversations where K8s is offered in tandem with 'service mesh', HELM, and some five-odd security plugins that the whole thing becomes a parody. 
 
@@ -28,7 +28,7 @@ Good engineers will embrace a learning-mindset, but opportunity costs demand tha
 ## Inside the belly of the beast, you find its father, the batch job orchestrator
 
 <p>
-    <img src="/images/from_dataeng_to_sysadmin_k8s/google-global-work-queue.png" alt="" style="min-width: 100%;">
+    <img src="/images/from_dataeng_to_sysadmin_k8s/google-global-work-queue.webp" alt="" style="min-width: 100%;">
 </p>
 
 K8s is the descendent of Borg, which is a descendent of something called *Global Work Queue*, a batch job runner! Clearly not much is left of that batch job legacy, though Borg was supposely heavily influenced by GWQ. K8s is now predominantly focused on stateless application workloads such as web microservices. What we've got in K8s for batch jobs is `CronJob` and `Job`. But they're a bit janky and not something you can cleanly offer to engineers.

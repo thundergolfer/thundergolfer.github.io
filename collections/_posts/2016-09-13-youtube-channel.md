@@ -25,7 +25,7 @@ A lot of people want to be a 'Youtube Personality' these days, but I reckon yout
 
 ### Here is my current channel page
 
-![thundergolfer.IO](/images/youtube_channel.png)
+![thundergolfer.IO](/images/youtube_channel.webp)
 
 Two videos only, neither of amazing quality, but it's a start. There's a bit of effort involved in just figuring out to plan a video, how to record yourself and your screen, video edit, publish, and then promote. The first video tutorial that I did it was quite strange having to think out loud as you code, and it was actually a bit difficult. For my next video (on the General Problem Solver algorithm) I have recorded the coding in advance and will then narrate over it.
 

@@ -68,12 +68,12 @@ ul.projects {
 
 .next-project {
   left: 30px;
-  background-image: url("/images/chevron-left-black.png");
+  background-image: url("/images/chevron-left-black.webp");
 }
 
 .prev-project {
   right: 30px;
-  background-image: url("/images/chevron-right-black.png");
+  background-image: url("/images/chevron-right-black.webp");
 }
 
 .post-wide {

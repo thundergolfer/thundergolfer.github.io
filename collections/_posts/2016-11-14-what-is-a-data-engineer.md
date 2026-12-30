@@ -66,7 +66,7 @@ With **'data lake' design** we're back to well documented terms.  The coiner of 
 
 The last thing in this paragraph are the **core technologies**. The following could be considered a solid list on what they would be. To the data enthusiast many would be familiar.
 
-![big data core tech](https://cdn-images-1.medium.com/max/2000/1*V9XtbEVaT_Ty1wEjykLcPg.png)
+![big data core tech](/images/big-data-technology.webp)
 
 The really important ones would be:
 

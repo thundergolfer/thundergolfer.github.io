@@ -7,7 +7,7 @@ categories: software-engineering programming process fallibility
 permalink: pr-self-review
 ---
 
-![illustration of the self-review process on a git diff](/images/zune-diff-2.jpg)
+![illustration of the self-review process on a git diff](/images/zune-diff-2.webp)
 
 > "I am not a great programmer, I am just a good programmer with great habits" — Kent Beck. 
 

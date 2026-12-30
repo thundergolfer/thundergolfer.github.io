@@ -5,13 +5,13 @@ date: 2025-10-26
 categories: reliability aws incident postmortem
 summary: A thorough review of a major cloud outage.
 permalink: /blog/aws-us-east-1-outage-oct20
-image: /images/aws_outage/together.png
+image: /images/aws_outage/together.webp
 tags: popular
 ---
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/aws_outage/together.png" 
+    src="/images/aws_outage/together.webp"
     alt="Picture of the Modal team working on the outage." 
     style="border-radius: 0.4em;"
     width="100%"
@@ -34,7 +34,7 @@ Arriving a few days after the outage, this public summary is a small window into
 
 ## Out of one service outage, one hundred and forty service outages are born
 
-![timeline of the outage](/images/aws_outage/timeline.png)
+![timeline of the outage](/images/aws_outage/timeline.webp)
 
 How did a DynamoDB service failure at 6:48AM UTC October 20th become a 140 service failure epidemic? 
 
@@ -78,7 +78,7 @@ Without this TOCTOU bug, there's no 'stale DNS plan' degradation and thus no opp
 
 We’re at two faults so far, but there’s more. Using the [Swiss cheese model](https://en.wikipedia.org/wiki/Swiss_cheese_model) of accident causation we can pass through a couple more Emmental holes.
 
-![@XTOTL thespinoff.co.nz, adapted from James Reason, Ian Mackay, Sketchplanations](/images/aws_outage/swiss_cheese.png)
+![@XTOTL thespinoff.co.nz, adapted from James Reason, Ian Mackay, Sketchplanations](/images/aws_outage/swiss_cheese.webp)
 
 Deleting the active plan is a disaster, but the Enactor’s cleanup phase didn’t check for it. This absent guard appears to be another fault. 
 
@@ -118,7 +118,7 @@ Looking for a control problem, we see not just the race condition deletion, but 
 
 ## Congestive collapse and a metastable failure: EC2 joins the party
 
-![Reminder of the incident timeline.](/images/aws_outage/timeline.png)
+![Reminder of the incident timeline.](/images/aws_outage/timeline.webp)
 
 This incident summary contains perhaps [the first public reference](https://hn.algolia.com/?dateRange=all&page=0&prefix=true&query=%22aws%20droplet%22&sort=byPopularity&type=story) to an *AWS Droplet* and the DropletWorkflow Manager (DWFM). Droplets are physical servers upon which all EC2 instances run.
 
@@ -128,7 +128,7 @@ DynamoDB is a critical dependency of the DWFM and triggered the EC2 service fail
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/aws_outage/metastable.png" 
+    src="/images/aws_outage/metastable.webp"
     alt="States and transitions of a system experiencing a metastable failure. From Metastable Failures in Distributed Systems." 
     style="border-radius: 0.4em;"
     width="100%"

@@ -6,7 +6,7 @@ summary:    Releasing a study deck for a much loved software textbook.
 categories: system-design flashcards
 ---
 
-![product hero shot](/images/ddiaflashcards_mvp/hero.png)
+![product hero shot](/images/ddiaflashcards_mvp/hero.webp)
 
 I am among the many engineers who love the *Designing Data Intensive Applications* textbook. 
 I’ve read it cover to cover a couple of times, and keep it open on my desk for surprisingly frequent reference. 
@@ -18,7 +18,7 @@ these flashcards as a cheap digital product, available at [**ddiaflashcards.com*
 
 ### The MVP website
 
-![screenshot of website](/images/ddiaflashcards_mvp/website.png)
+![screenshot of website](/images/ddiaflashcards_mvp/website.webp)
 
 As far as side projects go, this one is extremely simple. It's a combo of HTML, Stripe for payments, and Zapier (no-code platform) 
 for order fulfilment. 

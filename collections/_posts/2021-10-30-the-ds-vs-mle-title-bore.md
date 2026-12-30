@@ -40,7 +40,7 @@ Erik is indeed someone who was running around at Spotify as a software engineer 
 
 Now these drive-by DS/ML engineers are all highly skilled, labour market 'unicorns' 🦄, as they're sometimes called by hiring managers. They don't need to serve as the bar to clear; they're instances of an archetype around which DS/ML excellence is now organised. Their careers and achievements provoke reconsideration of that famous [Data Science Venn diagram](https://www.google.com/search?q=Data+Science+Venn+diagram) intersecting "programming", "statistics", and "domain knowledge". A Venn diagram communicates an intersection space, but more salient would be a diagram emphasising some relative scaling to reflect the true importance of each sphere. A stacked pyramid could do this, and would appropriately echo the ["data science hierarchy of needs"](https://miro.medium.com/max/2630/0*vkpvXTGWtnfxFbnW.) pyramid diagram, which has a fat base of core software engineering and SQL. I actually think that "domain knowledge" is significantly underplayed in these sorts of diagrams, but let's put that aside and just make the claim that the software engineering part of things is *most* of the work. An increasingly appreciated key reason for this is that datasets are more important than fancy modelling. If that's true, then most engineering investment ought to be put into the enormous software engineering task of collecting, refining, and maintaining high-quality datasets at scale. Furthermore, the increasing prevalence of plug-and-play solutions in certain machine learning domains is markedly lowering the barriers to entry, further increasing the relative value of software competency when compared with the applied math & statistics part.
 
-![](/images/data_scientist_vs_mle_title_bore/ml_venn_diagram_is_wrong.png)
+![](/images/data_scientist_vs_mle_title_bore/ml_venn_diagram_is_wrong.webp)
 
 ### Software engineering focused machine learning engineers are here for the long haul
 
@@ -57,7 +57,7 @@ In probably 90% of all companies, possibly even multi-billion dollar ones, the m
 
 <br />
 
-![](/images/data_scientist_vs_mle_title_bore/xy_graph_of_ml_jobs_2.png)
+![](/images/data_scientist_vs_mle_title_bore/xy_graph_of_ml_jobs_2.webp)
 
 For those not already in prime position at the upper right of an XY graph measuring software engineering skill and machine learning skill, what's the next move? I believe that those targeting a machine learning engineering role (possibly even from an existing Data Science position) should feel confident in investing the majority of their time in core software engineering skills, at least until they're strong enough to grab engineering roles in a data team.
 

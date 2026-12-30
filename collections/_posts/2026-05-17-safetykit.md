@@ -10,7 +10,7 @@ permalink: safetykit
 <figure style="margin: 0; margin-bottom: 1em;">
   <div style="display: flex; width: 100%; border-radius: 0.4em; overflow: hidden">
     <div style="flex: 1; overflow: hidden;">
-      <img src="images/safetykit-lockout.jpg" alt="Lockout tags left on controls in an abandoned power plant" style="width: 100%;">
+      <img src="images/safetykit-lockout.webp" alt="Lockout tags left on controls in an abandoned power plant" style="width: 100%;">
     </div>
   </div>
   <figcaption style="color: #777;">Tags left in place in a powerplant after it was shut down, decommissioned, and abandoned.</figcaption>

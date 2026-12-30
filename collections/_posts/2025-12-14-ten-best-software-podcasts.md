@@ -15,7 +15,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">1</div>
-    <img src="/images/top-ten-podcast-episodes/software-engineering-daily.jpg" alt="Software Engineering Daily Podcast" class="podcast-cover">
+    <img src="/images/top-ten-podcast-episodes/software-engineering-daily.webp" alt="Software Engineering Daily Podcast" class="podcast-cover">
     <h2 class="podcast-title">Slack Data Platform with Josh Wills</h2>
     <div class="podcast-show">Software Engineering Daily</div>
     <div class="podcast-date">Published January 10, 2020</div>
@@ -30,7 +30,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">2</div>
-    <img src="/images/top-ten-podcast-episodes/on-the-metal.jpg" alt="On The Metal Podcast" class="podcast-cover">
+    <img src="/images/top-ten-podcast-episodes/on-the-metal.webp" alt="On The Metal Podcast" class="podcast-cover">
     <h2 class="podcast-title">Jeff Rothschild</h2>
     <div class="podcast-show">On The Metal</div>
     <div class="podcast-date">Published December 2, 2019</div>
@@ -44,7 +44,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">3</div>
-    <img src="/images/top-ten-podcast-episodes/signals-and-threads.webp" alt="Signals & Threads Podcast" class="podcast-cover" onerror="this.src='/images/top-ten-podcast-episodes/placeholder.png'">
+    <img src="/images/top-ten-podcast-episodes/signals-and-threads.webp" alt="Signals & Threads Podcast" class="podcast-cover">
     <h2 class="podcast-title">What is an Operating System? <em>with Anil Madhavapeddy</em></h2>
     <div class="podcast-show">Signals & Threads</div>
     <div class="podcast-date">Published November 3, 2021</div>
@@ -58,7 +58,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">4</div>
-    <img src="/images/top-ten-podcast-episodes/signals-and-threads.webp" alt="Signals & Threads Podcast" class="podcast-cover" onerror="this.src='/images/top-ten-podcast-episodes/placeholder.png'">
+    <img src="/images/top-ten-podcast-episodes/signals-and-threads.webp" alt="Signals & Threads Podcast" class="podcast-cover">
     <h2 class="podcast-title">Writing, Technically <em>with James Somers</em></h2>
     <div class="podcast-show">Signals & Threads</div>
     <div class="podcast-date">Published September 1, 2021</div>
@@ -72,7 +72,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">5</div>
-    <img src="/images/top-ten-podcast-episodes/into-the-hopper.jpg" alt="Into the Hopper Podcast" class="podcast-cover">
+    <img src="/images/top-ten-podcast-episodes/into-the-hopper.webp" alt="Into the Hopper Podcast" class="podcast-cover">
     <h2 class="podcast-title">10 Years of Data Science <em>with Josh Wills and Oscar Boykin</em></h2>
     <div class="podcast-show">Into the Hopper</div>
     <div class="podcast-date">Published February 19, 2020</div>
@@ -100,7 +100,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">7</div>
-    <img src="/images/top-ten-podcast-episodes/corecursive.png" alt="CoRecursive Podcast" class="podcast-cover">
+    <img src="/images/top-ten-podcast-episodes/corecursive.webp" alt="CoRecursive Podcast" class="podcast-cover">
     <h2 class="podcast-title">The Birth of UNIX <em>with Brian Kernighan</em></h2>
     <div class="podcast-show">CoRecursive</div>
     <div class="podcast-date">Published November 1, 2020</div>
@@ -114,7 +114,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">8</div>
-    <img src="/images/top-ten-podcast-episodes/dwarkesh.png" alt="Dwarkesh Podcast" class="podcast-cover" onerror="this.src='/images/top-ten-podcast-episodes/placeholder.png'">
+    <img src="/images/top-ten-podcast-episodes/dwarkesh.webp" alt="Dwarkesh Podcast" class="podcast-cover">
     <h2 class="podcast-title">Sholto Douglas & Trenton Bricken — How LLMs actually think</h2>
     <div class="podcast-show">Dwarkesh Podcast</div>
     <div class="podcast-date">Published March 28, 2024</div>
@@ -128,7 +128,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">9</div>
-    <img src="/images/top-ten-podcast-episodes/corecursive.png" alt="CoRecursive Podcast" class="podcast-cover">
+    <img src="/images/top-ten-podcast-episodes/corecursive.webp" alt="CoRecursive Podcast" class="podcast-cover">
     <h2 class="podcast-title">The Untold Story of SQLite <em>with Richard Hipp</em></h2>
     <div class="podcast-show">CoRecursive</div>
     <div class="podcast-date">Published July 2, 2021</div>
@@ -142,7 +142,7 @@ After almost 10 years of listening to podcasts about software and programming, t
 
 <div class="podcast-entry">
     <div class="podcast-number">10</div>
-    <img src="/images/top-ten-podcast-episodes/mlopscommunity.webp" alt="MLOps.community Podcast" class="podcast-cover" onerror="this.src='/images/top-ten-podcast-episodes/placeholder.png'">
+    <img src="/images/top-ten-podcast-episodes/mlopscommunity.webp" alt="MLOps.community Podcast" class="podcast-cover">
     <h2 class="podcast-title">The Future of ML and Data Platforms</h2>
     <div class="podcast-show">MLOps.community</div>
     <div class="podcast-date">Published October 1, 2021</div>

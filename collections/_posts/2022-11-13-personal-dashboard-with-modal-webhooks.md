@@ -8,7 +8,7 @@ categories: modal webhooks dashboard
 
 This is a how-to post about [adding a dashboard](/about/#dashboard) to your personal website using Modal webhooks and third-party APIs.
 
-![screenshot of the new dashboard component](/images/personal-dashboard-with-modal/screenshot.png)
+![screenshot of the new dashboard component](/images/personal-dashboard-with-modal/screenshot.webp)
 
 I have long admired [the website](https://leerob.io/) of Vercel's Lee Robinson, particularly his personal dashboard.
 The dashboard shows you various auto-updating metrics, including Github stars, Youtube views, and most listened Spotify tracks.
@@ -147,7 +147,7 @@ an OAuth flow. This should all take about 10-15 minutes.
 
 ### Spotify developer app setup
 
-![Spotify developers apps webpage](/images/personal-dashboard-with-modal/spotify-dev-app.png)
+![Spotify developers apps webpage](/images/personal-dashboard-with-modal/spotify-dev-app.webp)
 
 First, we need to create a Spotify application to give us credentials to authenticate with the API.
 
@@ -383,7 +383,7 @@ There's so many additions we could make to this personal dashboard: [Strava](htt
 
 The next move for me is Github, but that's a project for another weekend :)
 
-![icons of possible dashboard stats sources](/images/personal-dashboard-with-modal/extensions.png)
+![icons of possible dashboard stats sources](/images/personal-dashboard-with-modal/extensions.webp)
 
 <style>
 .callout-panel {

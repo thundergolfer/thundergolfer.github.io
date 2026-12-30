@@ -15,7 +15,7 @@ less in chronological order going down. The list is 16 books and doesn't include
 
 To track my reading I use Goodreeds.com which I interact with mostly through a [Command Line Interface (CLI) I wrote](https://github.com/thundergolfer/goodreads-sh).
 
-![infinite_jest_of_mice_and_men_the_long_tail](/images/reading_list_2019/01.png)     
+![infinite_jest_of_mice_and_men_the_long_tail](/images/reading_list_2019/01.webp)
 
 #### *Infinite Jest* - David Foster Wallace
 
@@ -43,7 +43,7 @@ found that quite helpful. Looking at the web landscape today, I think that the '
 still underdeveloped, with the biggest web businesses focused on being excellent at "democratizing production" (Force 1/3) and "democratizing distribution"
 (Force 2/3) and not so good at "connecting supply with demand" (Force 3/3) *in a way that pushes consumers to explore the long-tail*.
 
-![the_new_new_thing_the_big_short_the_road_to_wigan_pier](/images/reading_list_2019/02.png)
+![the_new_new_thing_the_big_short_the_road_to_wigan_pier](/images/reading_list_2019/02.webp)
 
 #### *The New New Thing: A Silicon Valley Story* - Michael Lewis
 
@@ -81,7 +81,7 @@ class-prejudice still dividing any left coalition, earning costly election losse
 like it was of evergreen relevance to today. What strength and credibility does this offer to Socialism's critique, and unfortunately also 
 to its continued impotence?  
 
-![american_psycho_the_hitchikers_guide_to_the_galaxy_why_knowledge_matters](/images/reading_list_2019/03.png)
+![american_psycho_the_hitchikers_guide_to_the_galaxy_why_knowledge_matters](/images/reading_list_2019/03.webp)
 
 #### *American Psycho* - Bret Easton Ellis
 
@@ -110,7 +110,7 @@ mixes in nicely with my own values.
 Reading it did feel a bit like an exercise in confirmation bias though, as there was basically nothing that challenged my pre-existing
 ideas about how education ought to be conducted. I'll have to read another view on these things in 2020. 
 
-![the_entrepreneurial_state_the_restaurant_at_the_end_of_the_universe_v_for_vendetta](/images/reading_list_2019/04.png)
+![the_entrepreneurial_state_the_restaurant_at_the_end_of_the_universe_v_for_vendetta](/images/reading_list_2019/04.webp)
 
 #### *The Entrepreneurial State: Debunking Public vs. Private Sector Myths* - Mariana Mazzucato
 
@@ -137,7 +137,7 @@ Though *From Hell* is apparently awesome, I chose *V For Vendetta* because I lik
 
 I haven't read a graphic novel since *Maus: My Father Bleeds History*, and I sometimes worried that I 'wasn't reading it right'.
 
-![new_dark_age_friday_black_animal_farm](/images/reading_list_2019/05.png)  
+![new_dark_age_friday_black_animal_farm](/images/reading_list_2019/05.webp)
 
 #### *New Dark Age: Technology and the End of the Future* - James Bridle
 
@@ -161,7 +161,7 @@ A friend offered to lend it, and I thought at 150 pages or so there's really no 
 much of the content over time from all the people that talk about it or borrow from it, it was still enjoyable. I'd completely forgotten the pigs
 start walking so that aspect was great when I got to it.
 
-![notes_on_nationalism_amusing_ourselves_to_death](/images/reading_list_2019/06.png)
+![notes_on_nationalism_amusing_ourselves_to_death](/images/reading_list_2019/06.webp)
 
 #### *Notes on Nationalism* - George Orwell
 

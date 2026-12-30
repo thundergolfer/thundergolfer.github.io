@@ -8,7 +8,7 @@ permalink: all-souls-software-essay
 ---
 
 <figure style="margin: 0; margin-bottom: 1em;">
-  <img src="/images/all_souls_college.jpg" alt="All Souls College Oxford" style="border-radius: 0.4em;">
+  <img src="/images/all_souls_college.webp" alt="All Souls College Oxford" style="border-radius: 0.4em;">
   <figcaption style="color: #777;">All Souls College, Oxford University.</figcaption>
 </figure>
 

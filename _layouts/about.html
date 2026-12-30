@@ -1,13 +1,16 @@
 ---
 layout: default
 ---
+{% if page.headshot %}
 <div>
-  <img 
+  <img
     id="headshot"
-    style="border-radius: 0.5em; max-width: 250px; float: right; margin: 1.25em;" 
+    alt="{{ site.author | escape }}"
+    style="border-radius: 0.5em; max-width: 250px; float: right; margin: 1.25em;"
     src="{{ page.headshot }}"
   >
 </div>
+{% endif %}
 <div class="post">
   <header class="post-header">
     <h1>{{ page.title }}</h1>

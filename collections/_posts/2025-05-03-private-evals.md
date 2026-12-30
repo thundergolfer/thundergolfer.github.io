@@ -9,7 +9,7 @@ permalink: /blog/private-evals
 
 <figure style="margin: 0; margin-bottom: 1em; position: relative;">
   <img 
-    src="/images/private-evals/private-evals-hero.webp" 
+    src="/images/private-evals/private-evals-hero.webp"
     alt="Lorem Ipsum text with redaction and red/green coloring." 
     width="100%"
     height="auto"
@@ -113,9 +113,9 @@ By ceding openness and control, LLM-driven knowledge work is looking more like C
 They’re telling you it’s a genius. They’re saying [it should write almost all code](https://x.com/ludwigABAP/status/1918286533775237245). Next time they release a model, join others in nailing your private evals to their door.
 
 <figure style="margin: 0; margin-bottom: 1em;">
-  <a href="/images/private-evals/private-evals-results.png" target="_blank" title="Click to see enlarged">
+  <a href="/images/private-evals/private-evals-results.webp" target="_blank" title="Click to see enlarged">
     <img 
-      src="/images/private-evals/private-evals-results.png" 
+      src="/images/private-evals/private-evals-results.webp"
       alt="April 17th results of my private evals." 
       width="100%"
       height="auto"
@@ -137,7 +137,7 @@ Simon Eskildsen [has seemingly no automation, tracking his private evals in Noti
 
 <figure style="margin: 0 auto; margin-bottom: 1em; text-align: center;">
   <img 
-    src="/images/private-evals/private-evals-automation-xkcd.png" 
+    src="/images/private-evals/private-evals-automation-xkcd.webp"
     alt="How long you can spend making a routine task more efficient before you'd spend more time than you'd save. https://xkcd.com/1205" 
     height="auto"
     style="width:75%; height: auto; border-radius: 0.4em;"
@@ -154,7 +154,7 @@ The question of automation dealt with, I have some other guidance. Evals should 
 
 <figure style="margin: 0 auto; margin-bottom: 1em; text-align: center;">
   <img 
-    src="/images/private-evals/private-evals-irobot.webp" 
+    src="/images/private-evals/private-evals-irobot.webp"
     alt="Can a robot write a symphony?" 
     height="auto"
     style="width: 75%; height: auto; border-radius: 0.4em;"
@@ -224,7 +224,7 @@ An example eval here is taking a [Modal.com](http://Modal.com) engineering blog 
 
 <figure style="margin: 0 auto; margin-bottom: 1em; text-align: center;">
   <img 
-    src="/images/private-evals/private-evals-system-overview.png" 
+    src="/images/private-evals/private-evals-system-overview.webp"
     alt="Overview of eval definition and execution. Credit: Nicholas Carlini for original DSL." 
     height="auto"
     style="width: 100%; height: auto; border-radius: 0.4em;"
@@ -246,7 +246,7 @@ The cost to run this is peanuts. Across a dozen or so tests, running on a weekly
 
 <figure style="margin: 0 auto; margin-bottom: 1em; text-align: center;">
   <img 
-    src="/images/private-evals/private-evals-modal.png" 
+    src="/images/private-evals/private-evals-modal.webp"
     alt="I run my private evals weekly using a Modal cron." 
     height="auto"
     style="width: 75%; height: auto; border-radius: 0.4em;"
@@ -256,7 +256,7 @@ The cost to run this is peanuts. Across a dozen or so tests, running on a weekly
 
 <figure style="margin: 0 auto; margin-bottom: 1em; text-align: center;">
   <img 
-    src="/images/private-evals/private-evals-manual-review.png" 
+    src="/images/private-evals/private-evals-manual-review.webp"
     alt="I use a dead simple manual review tool for those evals that need it." 
     height="auto"
     style="width: 100%; height: auto; border-radius: 0.4em;"

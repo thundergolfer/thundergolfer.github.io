@@ -79,7 +79,7 @@ Profiling the snail-pace 100GB run showed a few interesting things:
 - Peak memory usage was 95.36 GiB (102.39 GB), which accords with expected program behavior.
 
 <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 4%">
-    <img style="max-width: 120%; filter: brightness(98%);" src="/images/stringio_bytes_written/scalene_gui_results.png" alt="scalene has a GUI interface to view profile data">
+    <img style="max-width: 120%; filter: brightness(98%);" src="/images/stringio_bytes_written/scalene_gui_results.webp" alt="scalene has a GUI interface to view profile data">
 </div>
 
 When running Scalene on `write_to_memory.py 99_000_000_000` (GUI results not pictured), I could see why it was finishing 
@@ -137,7 +137,7 @@ It did not take long to spot the issue. Here’s an image of the slow run, showi
 `flush_accumulator` that was completely absent from any fast run I profiled:
 
 <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 4%">
-    <img style="max-width: 120%; filter: brightness(100%);" src="/images/stringio_bytes_written/instruments_gui_result.png" alt="scalene has a GUI interface to view profile data">
+    <img style="max-width: 120%; filter: brightness(100%);" src="/images/stringio_bytes_written/instruments_gui_result.webp" alt="scalene has a GUI interface to view profile data">
 </div>
 
 Here’s a rundown of the above callstack data:

@@ -6,7 +6,7 @@ summary: And this info-tainment doesn't even cost $30 a month.
 categories: technical-writing
 ---
 
-![is this butterfly meme, but the butterfly is Masterclass.com](/images/three-peice-masterclass/is-this-learning.png)
+![is this butterfly meme, but the butterfly is Masterclass.com](/images/three-peice-masterclass/is-this-learning.webp)
 
 The title of this is a dig at the ‘get smart quick’ scheme peddled by [Masterclass.com](http://Masterclass.com), but the post itself exists to share the three best pieces of technical writing infotainment that I know. I’ve recommended this stuff to many, many software engineers in the past two years, in 1on1s and during the design docs onboarding session that I used to run at [Canva](https://www.canva.com/).
 
@@ -52,4 +52,4 @@ Documents which aren’t written with an eye on this framework hurt the writer a
 
 Now go and get into them! Enjoy your Masterclass 🍿
 
-![static image carousel from Masterclass.com but images are famous writers](/images/three-peice-masterclass/masterclass-carousel-but-with-writers.png)
+![static image carousel from Masterclass.com but images are famous writers](/images/three-peice-masterclass/masterclass-carousel-but-with-writers.webp)

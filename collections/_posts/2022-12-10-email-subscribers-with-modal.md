@@ -11,7 +11,7 @@ The application functionality allows a blog maintainer to accept and manage emai
 when the maintainer publishes a new post to their RSS feed. This Jekyll static site you're reading has [RSS support built-in](/feed.xml), and
 most other static site generating software does as well.
 
-![screenshot of the new email subscriber call-to-action component](/images/email-subs-with-modal/hero.png)
+![screenshot of the new email subscriber call-to-action component](/images/email-subs-with-modal/hero.webp)
 
 Besides the RSS feed, this newsletter solution requires only two other things: a [Gmail](https://www.google.com/gmail/about/) account and a [Modal](https://modal.com/) account.
 Both are free to setup, so do that before proceeding 🙂.
@@ -42,7 +42,7 @@ After enabling the Gmail API in your Google Cloud project (mine is called `thund
 This is necessary, but before I could do that I need to create an OAuth app registration, specify the requisite Oauth scopes, and fill-in a form to create an OAuth consent screen.
 The form is pictured below.
 
-<img width="60%" style="margin: 0 20%" src="/images/email-subs-with-modal/gcloud-gmail-oauth-app-setup.png" alt="setting up gmail oauth app with appropriate oauth scopes">
+<img width="60%" style="margin: 0 20%" src="/images/email-subs-with-modal/gcloud-gmail-oauth-app-setup.webp" alt="setting up gmail oauth app with appropriate oauth scopes">
 
 This is a Yak-shave, as this application won't ever use the consent form, but Google made me do it so I did it. I don't pay for Google Workspaces with my personal Google Account so I needed to create an 'External OAuth' app.
 This is fine because Google will put the app in 'testing mode' and still allow me to authenticate my own email account. Deploying with an OAuth app in 'testing mode' works for stuff like this; I had to
@@ -52,7 +52,7 @@ Some of the form fields are irrelevant but required, such as adding links to you
 
 ### Create OAuth Client ID
 
-![creating an oauth client ID](/images/email-subs-with-modal/gcloud-create-oauth-client-id.png)
+![creating an oauth client ID](/images/email-subs-with-modal/gcloud-create-oauth-client-id.webp)
 
 After finishing the consent page go back to `Menu menu > APIs & Services > Credentials` and create an OAuth client ID (pictured above). This will allow you to download a JSON file
 with personal credentials, including a `client_id` and `client_secret`. This file will be used to go through the OAuth flow yourself and acquire a crucial `refresh_token` granting
@@ -78,7 +78,7 @@ authenticate with the GMail API.
 
 ### Put your Google Cloud app 'in production'
 
-![ensure the Google Cloud app is 'in production'](/images/email-subs-with-modal/in-production.png)
+![ensure the Google Cloud app is 'in production'](/images/email-subs-with-modal/in-production.webp)
 
 This last step is quick and _very important_. If you don't do it, your unexpiring `refresh_token` will actually expire in 7 days.
 Go to the _OAuth Consent Screen_ tab and under "Publishing Status" change your app from being in "testing" mode to being "in production".
@@ -199,7 +199,7 @@ HTML and vanilla Javascript component, with CSS style. The file is called `subsc
 
 ## Testing, and launch
 
-![dramatization of launching email subscribers by showing Immortan Joe releasing water from his desert tower](/images/email-subs-with-modal/release-the-emails.png)
+![dramatization of launching email subscribers by showing Immortan Joe releasing water from his desert tower](/images/email-subs-with-modal/release-the-emails.webp)
 
 I released the functionality on my site recently and now have four, count em, four (4) subscribers! Gmail's SREs feel trouble in the air
 whenever I push a new blog post.
@@ -207,7 +207,7 @@ whenever I push a new blog post.
 Here's what the last sent email looked like. I published a new post on my website around 5PM on the day, and an hour or so later the Modal cronjob ran and delivered
 this email to each subscriber.
 
-![example sent email](/images/email-subs-with-modal/example-sent-email.png)
+![example sent email](/images/email-subs-with-modal/example-sent-email.webp)
 
 If you set this up and need a first subscriber to test things, hit me up on Twitter or Reddit and I'll
 be happy to be a testcase!

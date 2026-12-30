@@ -25,7 +25,7 @@ I didn't get it, but this is apparently a foundational result, so off I went try
 
 The network described looks like this:
 
-![images/single-layer-perceptron-2n.png](/images/single-layer-perceptron-2n.png)
+![Single-layer perceptron connecting N input nodes to N output nodes](/images/single-layer-perceptron-2n.webp)
 
 It is single-layer, so there are no intermediate (hidden) layers between the input nodes and the output nodes. Because it receives `N` dimensional vectors, and outputs `N` dimensional vectors we have `2N` nodes with `N X N` (or N<sup>2</sup>) connections. Each of these connections has an associated *weight*, and it is these N<sup>2</sup> weights that are our N<sup>2</sup> "parameters".
 
@@ -87,7 +87,7 @@ General position can be a characteristic of any set of points or geometric objec
 (Note: The network under discussion here has no ‘bias value’ for simplicity, but ignoring that does not compromise generality)
 
 <figure style="margin: 0; margin-bottom: 1em; text-align: center;">
-  <img src="/images/bool-perceptron.jpg" alt="Boolean Perceptron Dichotomies" style="border-radius: 0.4em; width: 60%;">
+  <img src="/images/bool-perceptron.webp" alt="Boolean Perceptron Dichotomies" style="border-radius: 0.4em; width: 60%;">
   <figcaption style="color: #777;">Illustration of a Boolean perceptron dichotomising points.</figcaption>
 </figure>
 
@@ -95,14 +95,14 @@ General position can be a characteristic of any set of points or geometric objec
 Our small set of low-dimensional vectors looks like this: `{[0,1], [2, 2], [0,5]}`. These `3` vectors with dimension `N = 2` could map to one of `8` possible outcomes: `[0,0,0], [0,0,1], [0,1,0] ... [1, 1, 1]`. The entropy of this variable space is thus `3` (log<sub>2</sub>2<sup>3</sup>). The function of our neural network must be able to dichotomise these 3 points in those 8 ways. If it doesn’t, then it hasn’t completely removed the entropy of the variable space, and thus can’t claim the full `3` bits of information.
 
 <figure style="margin: 0; margin-bottom: 1em; text-align: center;">
-  <img src="/images/general-position.png" alt="general position" style="border-radius: 0.4em; width: 60%;">
+  <img src="/images/general-position.webp" alt="general position" style="border-radius: 0.4em; width: 60%;">
   <figcaption style="color: #777;">Three vectors in general position. A dotted line shows a possible dichotomy.</figcaption>
 </figure>
 
 What happens though if we change `[0, 5]` to `[4, 4]`? Our new set becomes `{[0,1], [2, 2], [4,4]}` and our plot looks like this:
 
 <figure style="margin: 0; margin-bottom: 1em; text-align: center;">
-  <img src="/images/not-general-position.png" alt="not in general position" style="border-radius: 0.4em; width: 60%;">
+  <img src="/images/not-general-position.webp" alt="not in general position" style="border-radius: 0.4em; width: 60%;">
   <figcaption style="color: #777;">Three vectors NOT in general position. A dotted line shows a possible dichotomy.</figcaption>
 </figure>
 

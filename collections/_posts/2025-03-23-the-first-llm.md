@@ -9,7 +9,7 @@ permalink: /blog/the-first-llm
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/gpt-1-illustration.webp" 
+    src="/images/gpt-1-illustration.webp"
     alt="Illustration: Ben Barry (GPT-1 announcement cover illustration)" 
     style="border-radius: 0.4em;"
     width="100%"
@@ -86,7 +86,7 @@ In January 2018, as I wrestled with Golang in my second internship, Australian J
 
 <figure style="margin: 0; margin-bottom: 1.4em;">
   <img 
-    src="/images/gpt-timeline-2.png" 
+    src="/images/gpt-timeline-2.webp"
     alt="Timeline of GPT-1 through GPT-3.5" 
     style="border-radius: 0.4em; border: 2px solid #ddd;"
   >
@@ -129,7 +129,7 @@ So GPT-1 is an early LLM, and maybe the first, if its precedents—ULMFit, ELMo,
 
 <figure style="margin: 0; margin-bottom: 1.4em;">
   <img 
-    src="/images/gpt-timeline.png" 
+    src="/images/gpt-timeline.webp"
     alt="Timeline of GPT-1 showing its relationship to references discussed in this post." 
     style="border-radius: 0.4em; border: 2px solid #ddd;"
   >
@@ -140,7 +140,7 @@ So GPT-1 is an early LLM, and maybe the first, if its precedents—ULMFit, ELMo,
 
 <figure style="margin: 0; margin-bottom: 1em;">
   <img 
-    src="/images/CoVE.png" 
+    src="/images/CoVE.webp"
     alt="“Figure 1: We a) train a two-layer, bidirectional LSTM as the encoder of an attentional sequence-tosequence model for machine translation and b) use it to provide context for other NLP models.”" 
     style="border-radius: 0.4em; border: 2px solid #ddd;"
   >
@@ -158,7 +158,7 @@ Universal Language Model Fine-tuning for Text Classification (ULMFit) is a next-
 
 <figure style="margin: 0; margin-bottom: 1.4em;">
   <img 
-    src="/images/ulmfit-architecture.png" 
+    src="/images/ulmfit-architecture.webp"
     alt="Overview of the ULMFit architecture, with its quote 'intricate learning schemes' at middle and right." 
     style="border-radius: 0.4em; border: 2px solid #ddd;"
   >
@@ -203,7 +203,7 @@ Strap in, and maintain attention on the road ahead.
 
 <figure style="margin: 0; margin-top: 1.4em; margin-bottom: 1.4em;" class="magnify-container">
   <img 
-    src="/images/scaling-till-2030.png" 
+    src="/images/scaling-till-2030.webp"
     alt="Extended LLM timeline till 2020, showing how much road is ahead." 
     style="border-radius: 0.4em; border: 2px solid #ddd;"
     class="magnify-image"

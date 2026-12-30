@@ -1,6 +1,8 @@
 """Cache missing Open Library covers for the library and anti-library."""
 
 import json
+import shutil
+import subprocess
 import time
 from http.client import HTTPException
 from pathlib import Path
@@ -9,6 +11,22 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 COVERS = ROOT / "images" / "book-covers"
+
+
+def save_cover(data: bytes, output_path: Path) -> None:
+    """Keep the smaller encoding. The book templates accept either extension."""
+    if shutil.which("cwebp"):
+        for quality in (84, 76):
+            result = subprocess.run(
+                ["cwebp", "-quiet", "-m", "6", "-sharp_yuv", "-q", str(quality), "-o", "-", "--", "-"],
+                input=data, stdout=subprocess.PIPE,
+            )
+            if result.returncode:
+                break
+            if 0 < len(result.stdout) < len(data):
+                output_path.with_suffix(".webp").write_bytes(result.stdout)
+                return
+    output_path.write_bytes(data)
 
 
 def download_cover(isbn: str, output_path: Path) -> bool:
@@ -29,7 +47,7 @@ def download_cover(isbn: str, output_path: Path) -> bool:
         # Open Library sometimes returns a single-pixel placeholder.
         if len(data) < 1024 or not data.startswith(b"\xff\xd8"):
             return False
-        output_path.write_bytes(data)
+        save_cover(data, output_path)
         return True
 
 
@@ -47,7 +65,7 @@ def main():
     downloaded = skipped = 0
     for isbn in sorted(isbns):
         path = COVERS / f"{isbn}.jpg"
-        if path.is_file() and path.stat().st_size >= 1024:
+        if any(p.is_file() and p.stat().st_size >= 1024 for p in (path.with_suffix(".webp"), path)):
             skipped += 1
             continue
 

@@ -8,7 +8,7 @@ permalink: five-minute-rule
 ---
 
 <figure style="margin: 0; margin-bottom: 1em;">
-  <img src="/images/tandem.jpg" alt="Tandem Computers ad" style="border-radius: 0.4em;">
+  <img src="/images/tandem.webp" alt="Tandem Computers ad" style="border-radius: 0.4em;">
   <figcaption style="color: #777;">Ad copy: "Wouldn't you prefer a computer that really grows with your business?"</figcaption>
 </figure>
 
@@ -67,7 +67,7 @@ This is a 400x amplification in RAM spend effectiveness: you get $400 dollars of
 
 And if you squint, that’s about five minutes.
 
-![graph of five minute rule](/images/five_minute_rule.png)
+![graph of five minute rule](/images/five_minute_rule.webp)
 
 ## Moving it into the 21st century…
 

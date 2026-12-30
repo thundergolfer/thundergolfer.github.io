@@ -30,11 +30,11 @@ About 5% of the questions in the AMA were related to education for a career in M
 
 ### Most Responsive Googler = Jeff Dean
 
-![most_responsive]({{ site.url }}/images/most_responsive.png)
+![most_responsive]({{ site.url }}/images/most_responsive.webp)
 
 ### Googler's Most Used Words
 
-![most_responsive]({{ site.url }}/images/most_used_words.png)
+![most_responsive]({{ site.url }}/images/most_used_words.webp)
 
 ### Highest Upvoted Answer:
 

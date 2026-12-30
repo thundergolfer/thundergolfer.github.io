@@ -5,12 +5,12 @@ date: 2026-11-22
 categories: software startups
 summary: The point of playing is to keep playing, to secure another go at it.
 permalink: /blog/playing-pinball/
-image: /images/playing-pinball-the-city-rises.jpg
+image: /images/playing-pinball-the-city-rises.webp
 ---
 
 <figure style="width: 100%; margin: 0 auto 1.5em;">
   <img
-    src="/images/playing-pinball-the-city-rises.jpg"
+    src="/images/playing-pinball-the-city-rises.webp"
     alt="Umberto Boccioni’s The City Rises, with workers and a powerful red horse amid a city under construction."
     width="650"
     height="431"

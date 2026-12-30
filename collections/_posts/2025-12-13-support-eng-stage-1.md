@@ -6,7 +6,7 @@ summary:    The three core mantras of early support engineering success.
 categories: startups support
 ---
 
-![Slack waiting for response](/images/support-eng/slack-waiting-druglog.png)
+![Slack waiting for response](/images/support-eng/slack-waiting-druglog.webp)
 
 When I took my first startup job, I wanted a place that would train me as a good programmer. When I took the second one, as employee #7, I wanted a place that would train me on *everything.* 
 
@@ -30,7 +30,7 @@ This mantra is what motivated me to write a post about customer support, somethi
 
 Modal uses Slack for internal communication, community support, and paid customer support. It’s quite convenient. Because we use Slack, the delegation of a support issue looks like a message link landing in different Slack channel.
 
-![Akshat Support](/images/support-eng/akshat-support.png)
+![Akshat Support](/images/support-eng/akshat-support.webp)
 
 It is remarkable how often engineers will swarm on a support issue for hours, pinging back and forth questions, theories, and debugging information—and no one thinks to message the customer! 
 
@@ -86,7 +86,7 @@ As initially warned, you shouldn’t push this too far, to the point of rushing 
 
 ## Go forth and delight customers
 
-![Bezos customer obsession](/images/support-eng/bezos-shmiternet.png)
+![Bezos customer obsession](/images/support-eng/bezos-shmiternet.webp)
 
 A lot of the above is what you get when you take Paul Graham’s famous [*Do Things That Don’t Scale*](https://www.notion.so/227-A-post-about-support-engineering-stage-1-great-at-what-doesn-t-scale-2ad99ea4b26f80228ae4f40201223a2c?pvs=21) essay and apply it just to customer support engineering. That essay is advice for founders, but advice for founders applies pretty well to early startup employees. It’s a principle advantage of being an early employee at a startup that you get work in close proximity to people (the founders) who are compelled into maintaining an uncommon, “insanely great” attention to users and customer service.
 
