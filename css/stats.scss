@@ -17,7 +17,6 @@
   a { color: $dark-blue; text-decoration-color: #bad3dc; text-underline-offset: .2em; }
   a:hover, a:focus { text-decoration-color: currentColor; }
   header { text-align: center; }
-  h1 { margin: .16em 0 .25em; font-size: clamp(3.25rem, 7vw, 5rem); letter-spacing: -.04em; }
   header p { max-width: 27em; margin: 0 auto .8rem; line-height: 1.5; }
   header a { white-space: nowrap; }
   #coverage, nav, h2 small, thead, #place {
