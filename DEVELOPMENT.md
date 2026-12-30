@@ -77,6 +77,14 @@ The [daily workflow](.github/workflows/stats.yml) reads Cloudflare Logpush files
 
 Logpush starts when enabled. The initial run looks for the previous seven UTC dates. If the only requests are from today, the page shows a clearly labeled partial day until tomorrow's run. This snapshot stays out of the archive. Later runs reprocess the latest saved date for late arrivals, then catch up through yesterday. To include older available logs, supply `since` (YYYY-MM-DD) on a manual run. A day without logs leaves a gap. After the first run, if yesterday has no matching requests, the job fails and retains the previous report.
 
+#### Before Logpush
+
+The [Cloudflare snapshot](https://github.com/thundergolfer/thundergolfer.github.io/blob/stats-data/cloudflare.json) on `stats-data` covers November 30 through December 29, 2026 (UTC). The daily workflow reads this file without modifying it. Keep it separate from `history.jsonl`, which controls the next Logpush import. No Analytics token is needed for daily updates.
+
+The snapshot uses [sampled GraphQL data](https://developers.cloudflare.com/analytics/graphql-api/sampling/) from `httpRequestsAdaptiveGroups`, queried in six-hour windows for `clientRequestHTTPHost = thundergolfer.com` and `requestSource = eyeball`. It sums request counts, cache hits (`cacheStatus = hit`), response bytes and Cloudflare visits. Page views count GET requests with status 200, 206 or 304 to paths in the public catalog, including their directory and HTML aliases. Only the six most viewed pieces retain individual daily series.
+
+Only page views, requests, hit rate and bytes extend the corresponding Logpush charts. A partial preview stays out of those charts. Logged dates take precedence over overlapping estimates. The visitor categories, human rankings and referrers all use Logpush alone. To reproduce locally, copy `cloudflare.json` alongside `history.jsonl` in the output directory before running the update.
+
 #### Test locally
 
 Use Python 3.11 or newer. The unit tests and local file reader use the standard library.

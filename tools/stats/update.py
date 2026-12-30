@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from aggregate import Day, HOST
-from report import report
+from report import add_backfill, report
 
 UTC = timezone.utc
 LOG_SUFFIXES = (".gz", ".ndjson", ".json", ".log", ".jsonl")
@@ -128,6 +128,10 @@ def main():
         snapshot["partial"] = now.strftime("%H:%M")
     else:
         snapshot = report(history, catalog)
+    # Keep the frozen Analytics export out of the Logpush archive and its restart date.
+    prior = args.output / "cloudflare.json"
+    if prior.exists():
+        add_backfill(snapshot, json.loads(prior.read_text()), catalog)
     args.output.mkdir(parents=True, exist_ok=True)
     archive.write_text("".join(json.dumps(item, sort_keys=True, separators=(",", ":")) + "\n"
                                for item in sorted(history.items())))

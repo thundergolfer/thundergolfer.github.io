@@ -7,7 +7,7 @@ summary: "Who reads thundergolfer.com, what they read, and how Cloudflare serves
 <div class="stats" data-report="{{ site.stats_url | default: 'https://raw.githubusercontent.com/thundergolfer/thundergolfer.github.io/stats-data/report.json' | escape }}">
   <header>
     <h1>Stats</h1>
-    <p>Who reads this site and what they read, counted daily from Cloudflare’s request logs. <a href="#method">How I count visitors</a></p>
+    <p>Who reads this site and what they read, counted daily from Cloudflare traffic data. <a href="#method">How I count visitors</a></p>
     <p id="coverage" role="status"></p>
     <noscript>Enable JavaScript to explore the daily report.</noscript>
   </header>
@@ -102,6 +102,8 @@ summary: "Who reads thundergolfer.com, what they read, and how Cloudflare serves
 
   <section id="method">
     <h2>How I count visitors</h2>
+    <p>For November 30 through December 29, 2026, I have <a href="https://developers.cloudflare.com/analytics/graphql-api/sampling/">sampled Cloudflare Analytics</a> for thundergolfer.com. Dashed lines show those estimates. I can count page views back then, but I can’t tell which ones came from people.</p>
+    <p>I started collecting individual request logs on December 30, 2026 at 04:04 UTC. That first day is incomplete. The visitor counts, reading rankings and referrer tables start with those logs.</p>
     <p>I count a visitor once per UTC day using their IP address and browser’s user agent. Changing networks can count someone twice. Two people on the same network with identical browsers can count as one.</p>
     <p>I count a <strong>human</strong> when a browser loads between 1 and 50 pages, requests an asset like a stylesheet or image, and uses HTTP/2 or newer. That misses some returning readers whose browsers already have everything cached.</p>
     <p><strong>Suspicious browsers</strong> look like browsers but miss one of those checks. <strong>Feed readers</strong> identify themselves as RSS clients. <strong>Bots</strong> include crawlers, scripts and other clients that don’t look like browsers.</p>

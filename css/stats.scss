@@ -93,6 +93,7 @@
     margin-inline: 50% 0;
     transform: translateX(-50%);
   }
+  .wide > .note { max-width: 45rem; margin-inline: auto; }
   figure { margin: 2rem 0; }
   figcaption {
     display: flex;
@@ -117,6 +118,7 @@
   .plot text { fill: var(--muted); }
   .plot line { stroke: var(--rule); }
   .plot .curve { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .plot .estimated { stroke-dasharray: 5 3; }
   .plot .area { fill: currentColor; opacity: .1; }
   .plot .published { stroke: var(--muted); stroke-dasharray: 3 3; }
   .plot .cursor { stroke: currentColor; }
@@ -129,6 +131,9 @@
   .minis figure { margin: 0; display: flex; flex-direction: column; justify-content: flex-end; }
   .minis figcaption { flex-direction: column; gap: .25rem; }
   .minis .plot { height: 8rem; }
+  details { margin-top: 2rem; border-block: 1px solid var(--rule); padding: 1rem 0; }
+  summary { font-size: 1.15rem; font-weight: 600; cursor: pointer; }
+  .label small { display: block; font: .82rem/1.5 $monospace-font-family; color: var(--muted); }
   #map svg { display: block; width: 100%; }
   #map circle { fill: #0076b986; stroke: $dark-blue; stroke-width: .8; }
   #map circle:hover { fill: $dark-blue; }

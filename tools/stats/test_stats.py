@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from aggregate import Day, HOST
-from report import report
+from report import add_backfill, report
 from update import collect, main, utc_date
 
 CATALOG = {"/": {"title": "Home"}, "/blog/test/": {"title": "Test", "published": "2026-01-01"}}
@@ -112,6 +112,30 @@ class TestStats(unittest.TestCase):
         self.assertEqual(result["trends"]["cache"][-1], 100)
         self.assertEqual(result["trends"]["articles"]["/blog/test/"][-1], 1)
 
+    def test_backfill_keeps_log_counts_and_gaps(self):
+        day = Day(CATALOG)
+        day.add(request())
+        day.add(request("/css/site.css", EdgeResponseContentType="text/css"))
+        data = report({"2026-01-03": day.summary(), "2026-01-05": day.summary()}, CATALOG)
+        archive = {"site": {
+            "dates": ["2026-01-01", "2026-01-03"], "views": [30, 99],
+            "requests": [100, 120], "hits": [27, 90], "bytes": [3000, 9000],
+            "visits": [20, 70], "writing": [
+                {"path": "/blog/test/", "views": [5, 33]},
+                {"path": "/hidden/", "views": [25, 66]},
+            ],
+        }}
+        add_backfill(data, archive, CATALOG)
+        self.assertEqual(data["traffic"]["views"], [30, None, 1, None, 1])
+        self.assertEqual(data["traffic"]["requests"], [100, None, 2, None, 2])
+        self.assertEqual(data["traffic"]["cache"], [27, None, 100, None, 100])
+        self.assertEqual(data["traffic"]["estimatedThrough"], "2026-01-01")
+        self.assertEqual(data["earlier"]["writing"], [["/blog/test/", [5]]])
+        self.assertNotIn("/hidden/", json.dumps(data))
+        self.assertEqual(data["trends"]["humans"], [1, None, 1])
+        self.assertEqual(data["writing"], [["/blog/test/", 2, 2]])
+        self.assertEqual(data["visitors"]["Humans"], [1, None, None, None, 1])
+
     def test_first_delivery_and_rollover(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -129,6 +153,13 @@ class TestStats(unittest.TestCase):
                 return json.loads((output / "report.json").read_text())
 
             today = datetime.now(timezone.utc).date()
+            output.mkdir()
+            past = [(today - timedelta(days=i)).isoformat() for i in (3, 2)]
+            archive = json.dumps({"site": {
+                "dates": past, "views": [1, 9], "visits": [1, 7], "requests": [1, 10],
+                "bytes": [22, 99], "hits": [0, 8], "writing": [],
+            }})
+            (output / "cloudflare.json").write_text(archive)
             for i in range(2):
                 timestamp = (today - timedelta(days=i)).isoformat() + "T00:00:01Z"
                 row = request(EdgeStartTimestamp=timestamp)
@@ -136,5 +167,7 @@ class TestStats(unittest.TestCase):
                 data = run()
                 self.assertEqual("partial" in data, i == 0)
                 self.assertEqual(len((output / "history.jsonl").read_text().splitlines()), i)
+                self.assertEqual(data["traffic"]["views"], [1, 9] if i == 0 else [1, 9, 1])
+                self.assertEqual((output / "cloudflare.json").read_text(), archive)
             self.assertEqual(data["first"], (today - timedelta(days=1)).isoformat())
             self.assertEqual(data, run())

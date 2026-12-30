@@ -53,7 +53,7 @@ function shares(parent, name, data, unit = 'Requests', format = count) {
 }
 
 /* One keyboard stop per chart. Arrow keys and pointer movement inspect individual UTC days. */
-function chart(parent, dates, values, title, color, {format = count, peaks = [], published, max} = {}) {
+function chart(parent, dates, values, title, color, {format = count, peaks = [], published, max, estimatedThrough} = {}) {
   const last = dates.length - 1;
   if (!last || values.every(v => v == null)) return;
   const output = el('output');
@@ -80,7 +80,8 @@ function chart(parent, dates, values, title, color, {format = count, peaks = [],
   function inspect(i, active) {
     index = Math.max(0, Math.min(last, i));
     const n = values[index];
-    output.textContent = `${formatDate(dates[index])} · ${n == null ? 'No data' : format(n)}`;
+    const prefix = dates[index] <= estimatedThrough ? '≈' : '';
+    output.textContent = `${formatDate(dates[index])} · ${n == null ? 'No data' : prefix + format(n)}`;
     plot.setAttribute('aria-valuenow', index);
     plot.setAttribute('aria-valuetext', output.textContent);
     line.setAttribute('x1', x(index));
@@ -113,9 +114,10 @@ function chart(parent, dates, values, title, color, {format = count, peaks = [],
       if (value == null) return;
       if (!path) start = x(i);
       path += `${path ? 'L' : 'M'}${x(i).toFixed(1)},${y(value).toFixed(1)}`;
-      if (values[i + 1] == null) {
+      if (values[i + 1] == null || dates[i] === estimatedThrough) {
+        const style = dates[i] <= estimatedThrough ? 'curve estimated' : 'curve';
         plot.append(svg('path', {class: 'area', d: `${path}L${x(i)},${bottom}H${start}Z`}),
-                    svg('path', {class: 'curve', d: path}));
+                    svg('path', {class: style, d: path}));
         if (start === x(i)) plot.append(svg('circle', {cx: x(i), cy: y(value), r: 2, fill: 'currentColor'}));
         path = '';
       }
@@ -199,7 +201,8 @@ function render(data) {
   };
   const withLinks = rows => rows.map(([path, ...values]) => [link(path), ...values]);
   const range = data.first === last ? formatDate(last, true) : `${formatDate(data.first, true)} – ${formatDate(last, true)}`;
-  $('coverage').textContent = data.partial ? `${range} · Partial day as of ${data.partial} UTC` : `${range} · UTC`;
+  const logPeriod = data.partial ? `${range} · Partial day as of ${data.partial} UTC` : `${range} · UTC`;
+  $('coverage').textContent = data.earlier ? `Request logs · ${logPeriod}` : logPeriod;
   document.querySelectorAll('.period').forEach(node => { node.textContent = period; });
   const ratio = humans > 0 ? Math.round(bots / humans) : 0;
   if (ratio > 1) {
@@ -213,7 +216,22 @@ function render(data) {
   table($('counts'), ['Visitor', ...headers.filter(available)],
         Object.entries(data.visitors).map(([name, numbers]) => [name, ...numbers.filter(available)]));
   const traffic = $('traffic');
-  chart(traffic, dates, trends.views, 'Page views · all visitors', 'slate');
+  const daily = data.traffic || trends;
+  const {estimatedThrough} = daily;
+  if (estimatedThrough) {
+    const note = el('p', `Dashed lines show Cloudflare estimates from ${formatDate(daily.dates[0], true)} through ${formatDate(estimatedThrough, true)}. These include bots. I started counting human readers on ${formatDate(data.first, true)}.`);
+    note.className = 'note';
+    traffic.before(note);
+  }
+  chart(traffic, daily.dates, daily.views, 'Page views · all visitors', 'slate', {estimatedThrough});
+  if (data.earlier && data.days < 30) {
+    const prior = data.earlier;
+    chart(traffic, prior.dates, prior.visits, 'Visits · before the request logs', 'green',
+          {estimatedThrough: prior.dates.at(-1)});
+    const note = el('p', `Cloudflare estimates ${count(sum(prior.visits))} visits in the ${prior.dates.length} days before logging began. A direct link or a link from another site starts a visit. One person can make several visits.`);
+    note.className = 'note';
+    traffic.append(note);
+  }
   chart(traffic, dates, trends.humans, 'Humans · daily visitors', 'blue', {peaks: data.peaks});
   if (data.peaks.length) {
     const list = el('ol');
@@ -240,6 +258,23 @@ function render(data) {
     parent.append(note);
   }
   writing($('recent-posts'), data.writing, 90);
+  if (data.earlier) {
+    const prior = data.earlier;
+    const lastDate = prior.dates.at(-1);
+    const period = `${formatDate(prior.dates[0], true)} – ${formatDate(lastDate, true)}`;
+    const earlier = el('details', el('summary', 'Before the request logs'));
+    earlier.open = data.days < 30;
+    const note = el('p', `${period} · Posts and reviews ranked by estimated page views, including bots.`);
+    note.className = 'note';
+    const grid = el('div');
+    grid.className = 'minis';
+    earlier.append(note, grid);
+    for (const [path, views] of prior.writing) {
+      const title = el('span', link(path), el('small', `≈${count(sum(views))} views`));
+      chart(grid, prior.dates, views, title, 'slate', {estimatedThrough: lastDate});
+    }
+    $('recent-posts').after(earlier);
+  }
   $('all-time').hidden = data.days === data.recent;
   if (!$('all-time').hidden) {
     $('history').textContent = `Counting from ${formatDate(data.first, true)}, the first day with logs.`;
@@ -254,15 +289,21 @@ function render(data) {
   map(data.edges);
 
   const delivery = $('performance');
+  if (estimatedThrough) {
+    const note = el('p', `The tables cover ${period}. Dashed lines show Cloudflare estimates through ${formatDate(estimatedThrough, true)}.`);
+    note.className = 'note';
+    delivery.append(note);
+  }
+  if (daily.requests) chart(delivery, daily.dates, daily.requests, 'Requests', 'blue', {estimatedThrough});
   shares(delivery, 'Cache result', data.cache);
-  chart(delivery, dates, trends.cache, 'Cache hit rate', 'green', {format: n => `${n}%`, max: 100});
+  chart(delivery, daily.dates, daily.cache, 'Cache hit rate', 'green', {format: n => `${n}%`, max: 100, estimatedThrough});
   if (sum(data.latency)) {
     const labels = ['Under 10 ms', '10–49 ms', '50–99 ms', '100–199 ms', '200–499 ms', '500 ms or more'];
     shares(delivery, 'Time to first byte', Object.fromEntries(labels.map((label, i) => [label, data.latency[i]])));
     chart(delivery, dates, trends.p95, 'Time to first byte · 95th percentile', 'rust', {format: n => `${count(n)} ms`});
   }
   shares(delivery, 'File type', data.bytes, 'Sent', bytes);
-  chart(delivery, dates, trends.bytes, 'Data sent', 'slate', {format: bytes});
+  chart(delivery, daily.dates, daily.bytes, 'Data sent', 'slate', {format: bytes, estimatedThrough});
   $('report').hidden = false;
 }
 

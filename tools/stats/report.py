@@ -10,6 +10,45 @@ def ranked(rows):
     return sorted(rows.items(), key=lambda item: (-item[1][0], -item[1][1], item[0]))
 
 
+def add_backfill(snapshot, archive, catalog):
+    """Extend comparable request metrics only. Analytics cannot identify human readers."""
+    site = archive["site"]
+    live = snapshot["trends"]
+    # Prefer a logged day if the two sources overlap. Never splice a partial
+    # first-day preview onto the chart of complete UTC dates.
+    earlier = {day: i for i, day in enumerate(site["dates"]) if day < snapshot["first"]}
+    if not earlier:
+        return
+    writing = []
+    for article in site["writing"]:
+        path = article["path"]
+        if "published" in catalog.get(path, {}):
+            snapshot["links"][path] = catalog[path]
+            writing.append([path, [article["views"][i] for i in earlier.values()]])
+    snapshot["earlier"] = {
+        "dates": list(earlier),
+        "visits": [site["visits"][i] for i in earlier.values()],
+        "writing": writing,
+    }
+
+    end = date.fromisoformat(max(earlier) if "partial" in snapshot else live["dates"][-1])
+    start = max(date.fromisoformat(min(earlier)), end - timedelta(days=364))
+    if start > date.fromisoformat(max(earlier)):
+        return
+    dates = [(start + timedelta(days=i)).isoformat() for i in range((end - start).days + 1)]
+    traffic = {"dates": dates, "estimatedThrough": max(earlier)}
+    for name in ("views", "requests", "cache", "bytes"):
+        if name == "cache":
+            values = [round(hits * 100 / n, 1) if n else None
+                      for hits, n in zip(site["hits"], site["requests"], strict=True)]
+        else:
+            values = site[name]
+        by_date = {day: values[i] for day, i in earlier.items()}
+        by_date.update(zip(live["dates"], live[name], strict=True))
+        traffic[name] = [by_date.get(day) for day in dates]
+    snapshot["traffic"] = traffic
+
+
 def report(history, catalog):
     first, last = min(history), max(history)
     end = date.fromisoformat(last)
@@ -74,6 +113,7 @@ def report(history, catalog):
         "dates": dates,
         "humans": humans, "bots": bots,
         "views": series(lambda day: sum(hits for _, hits in day["visitors"].values())),
+        "requests": series(lambda day: sum(day["cache"].values())),
         "readers": series(lambda day: traffic(day, "Feed readers")),
         "cache": series(lambda day: round(day["cache"].get("Hit", 0) * 100 / sum(day["cache"].values()), 1)),
         "p95": series(lambda day: day["p95"]),
